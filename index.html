@@ -1,7 +1,7 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
-<title>Root Locus Study Guide · MECE 352 Lecture 8</title>
+<title>Root Locus Study Guide</title>
 <meta name="claude:search" content="Interactive study guide for the root locus method in control systems (MECE 352 Lecture 8). Drag the gain K to watch closed-loop poles move on live root locus plots and step responses. Typeset formulas, all eight rules, P/PD/lead/lag examples, a gallery of twelve loci, MATLAB and a formula sheet.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,7 +25,7 @@ nav div{display:flex;gap:.25rem;overflow-x:auto;padding:.5rem 1rem;max-width:100
 nav a{white-space:nowrap;text-decoration:none;color:var(--mut);padding:.3rem .7rem;border-radius:99px;font-size:.92rem}
 nav a:hover,nav a.on{background:var(--soft);color:var(--ink)}
 main{max-width:1000px;margin:auto;padding:0 1rem 4rem}
-section{padding:3rem 0 1rem;border-bottom:1px solid var(--line)}
+section{padding:2.5rem 0 1rem;border-bottom:1px solid var(--line)}
 .hero{padding-top:2.5rem}
 .lead{font-size:1.2rem;max-width:42rem;color:var(--mut)}
 p,li{max-width:46rem}
@@ -81,30 +81,43 @@ sub{font-size:.7em;line-height:0;vertical-align:baseline;position:relative;top:.
 .kpi{list-style:none;padding:0;margin:.6rem 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:.5rem}
 .kpi li{background:var(--soft);border-radius:10px;padding:.5rem .7rem;font-size:.85rem;color:var(--mut);max-width:none}
 .kpi b{display:block;font:800 1.4rem/1.2 "Bricolage Grotesque",sans-serif;color:var(--ink)}
+.paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.8rem;margin:1.5rem 0 .5rem}
+.paths a{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1rem;text-decoration:none;color:var(--ink)}
+.paths a:hover{border-color:var(--ac)}
+.paths b{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:1.1rem;margin-bottom:.2rem}
+.paths span{color:var(--mut);font-size:.95rem}
+.partbar{margin:3rem 0 0;padding:.6rem 1rem;background:var(--ac);color:var(--bg);border-radius:12px;font:800 1.05rem/1.2 "Bricolage Grotesque",sans-serif;letter-spacing:.02em}
+.qa{border:1px solid var(--line);border-radius:18px;margin:1.4rem 0;overflow:hidden;background:var(--card)}
+.qa>header{padding:.8rem 1.2rem;display:flex;gap:.8rem;align-items:center;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.qa>header h3{margin:0}
+.tag{background:var(--ac);color:var(--bg);border-radius:99px;padding:.15rem .75rem;font-weight:700;font-size:.85rem;white-space:nowrap}
+.q{background:var(--soft);padding:1rem 1.2rem}
+.a{padding:1rem 1.2rem;min-width:0}
+.lab{display:block;font:800 .78rem/1 "Bricolage Grotesque",sans-serif;letter-spacing:.14em;text-transform:uppercase;margin-bottom:.6rem}
+.q .lab{color:var(--ac)}
+.a .lab{color:var(--ink)}
+.q p,.a p{margin:.4rem 0}
+.q .eq{background:var(--card)}
+.noans .a{display:none}
+.qa .ex{border:0;border-top:1px dashed var(--line);border-radius:0;padding:1rem 0 0;margin:1rem 0 0;background:none}
+.qa .step{background:var(--bg)}
+.qa .eq mjx-container[display=true]{margin:.4em 0!important}
 footer{padding:2rem 0;color:var(--mut);font-size:.9rem;max-width:46rem}
 </style></head><body>
 <nav><div>
-<a href="#top">Try it</a><a href="#idea">The idea</a><a href="#poles">Poles &amp; response</a><a href="#conds">Conditions</a><a href="#rules">8 rules</a><a href="#examples">Examples</a><a href="#design">Controllers</a><a href="#sketch">Sketch it</a><a href="#matlab">MATLAB</a><a href="#sheet">Formulas</a><a href="#oops">Mistakes</a>
-<button class="chip" id="th" aria-label="Toggle dark mode">◐ Theme</button></div></nav>
+<a href="#top">Start</a><a href="#idea">Learn</a><a href="#examples">Examples</a><a href="#design">Design problems</a><a href="#gallery">Gallery</a><a href="#sheet">Reference</a>
+<button class="chip" id="th" aria-label="Toggle dark mode">&#9680; Theme</button></div></nav>
 <main>
-<section class="hero" id="top">
+<section class="hero" id="top" data-nav="top">
 <h1>Drag the gain.<br>Watch the poles move.</h1>
-<p class="lead">A study guide for MECE 352 Lecture 8: the root locus method. Every plot below is live. Move the slider, tap a gain chip, and see the closed-loop poles and the step response change together. The lecture outline is covered in full: pole locations, the eight rules, MATLAB, and P, PD, lead and lag design.</p>
-<div id="ex1" class="ex"><h3 style="margin-top:0">Motivation example: \(G(s)=\dfrac{1}{s(s+4)}\) with gain K</h3>
-<p>Block diagram: \(R(s)\to\) (summing, negative feedback) \(\to E(s)\to K\,G(s)\to Y(s)\). Closed loop:</p>
-<div class="eq">$$\frac{Y(s)}{R(s)}=\frac{KG(s)}{1+KG(s)}=\frac{K}{s^2+4s+K},\qquad s^2+4s+K=0\;\Rightarrow\; s_{1,2}=-2\pm\sqrt{4-K}$$</div>
-<p>Open-loop poles of \(KG(s)=\dfrac{K}{s(s+4)}\): \(s=0,\ s=-4\). Up to \(K=4\) the poles are real. Past \(K=4\) they split vertically and the response rings, but the real part stays at \(-2\), so \(T_s\approx 4/2=2\) s for every underdamped response.</p>
-<div class="tw"><table><tr><th>K</th><th>\(s_1\)</th><th>\(s_2\)</th><th>Response</th></tr>
-<tr><td>0</td><td>\(0\)</td><td>\(-4\)</td><td>Starting (open-loop) poles</td></tr>
-<tr><td>1</td><td>\(-0.27\)</td><td>\(-3.73\)</td><td>Overdamped</td></tr>
-<tr><td>4</td><td>\(-2\)</td><td>\(-2\)</td><td>Critically damped</td></tr>
-<tr><td>6</td><td>\(-2+j\sqrt2\)</td><td>\(-2-j\sqrt2\)</td><td>Underdamped</td></tr>
-<tr><td>8</td><td>\(-2+j2\)</td><td>\(-2-j2\)</td><td>Underdamped</td></tr>
-<tr><td>20</td><td>\(-2+j4\)</td><td>\(-2-j4\)</td><td>Increasingly underdamped</td></tr></table></div>
-<div class="wgt"></div></div>
-</section>
-
-<section id="idea"><h2>1. What is the root locus?</h2>
+<p class="lead">A study guide for MECE 352 Lecture 8: the root locus method. Every plot is live: move the slider and the closed-loop poles and the step response change together.</p>
+<div class="paths">
+<a href="#idea"><b>Learn the method</b><span>Poles, conditions and the eight rules, plus how to sketch.</span></a>
+<a href="#examples"><b>Worked examples</b><span>Six problems, each with a clear Question and Answer.</span></a>
+<a href="#design"><b>Design problems</b><span>PD, lead, lag and a full lead design with a target.</span></a>
+<a href="#gallery"><b>Gallery and formulas</b><span>Twelve loci to explore, the formula sheet, common mistakes.</span></a>
+</div></section>
+<div class="partbar" data-nav="idea">Part 1 &middot; Learn the method</div><section id="idea" data-nav="idea"><h2>1. What is the root locus?</h2>
 <p>A graphical method for studying the <b>closed-loop poles</b> of a linear system as the feedback gain K changes (0 to ∞). It tells you the closed-loop properties as the gain changes, without re-solving the characteristic equation each time, and it can be used to design a feedback controller.</p>
 <div class="eq">$$\frac{C(s)}{R(s)}=\frac{KG(s)}{1+KG(s)H(s)},\qquad 1+KG(s)H(s)=0\iff 1+KL(s)=0,\quad L=GH=\frac{b(s)}{a(s)}$$
 $$1+K\frac{b(s)}{a(s)}=0\;\Longrightarrow\; a(s)+K\,b(s)=0$$</div>
@@ -112,8 +125,7 @@ $$1+K\frac{b(s)}{a(s)}=0\;\Longrightarrow\; a(s)+K\,b(s)=0$$</div>
 <p>Example: \(L(s)=G(s)=\dfrac{1}{(s+1)(s-2)}\) gives \(b=1,\ a=(s+1)(s-2)\). The loop \(K\cdot\frac{1}{(s+1)(s-2)}\) is Example 2 below.</p>
 <details><summary>Check yourself: open-loop vs closed-loop poles?</summary><p>Open-loop poles (×) are where branches <i>start</i>. Closed-loop poles are the moving roots; they equal the open-loop poles only at K = 0.</p></details>
 </section>
-
-<section id="poles"><h2>2. Pole location tells you the response</h2>
+<section id="poles" data-nav="idea"><h2>2. Pole location tells you the response</h2>
 <p>The impulse response of a pole at \(s=a\) is \(f(t)=e^{at}\). Real part decides growth or decay, imaginary part decides oscillation.</p>
 <div class="tw"><table><tr><th>Pole location</th><th>Impulse response</th><th>Stability</th></tr>
 <tr><td>Real, \(\sigma\lt0\) (LHP)</td><td>Decaying exponential, faster when farther left</td><td>Stable</td></tr>
@@ -132,8 +144,7 @@ $$M_p=100\,e^{-\zeta\pi/\sqrt{1-\zeta^2}}\ \%,\qquad T_s(2\%)\approx\frac{4}{\ze
 <div class="ex"><h3 style="margin-top:0">Pole explorer</h3><p>Slide a complex pole pair around and see \(\zeta\), overshoot, settling time and the response of \(T=\omega_n^2/(s^2-2\sigma s+\omega_n^2)\).</p>
 <div id="pe"></div></div>
 </section>
-
-<section id="conds"><h2>3. Vectors, angle and magnitude conditions</h2>
+<section id="conds" data-nav="idea"><h2>3. Vectors, angle and magnitude conditions</h2>
 <h3>Complex numbers as vectors</h3>
 <p>Any \(s=\sigma+j\omega\) is a vector with magnitude and angle \(M\angle\theta\). Substituting it into \(F(s)=s+a\) gives another vector:</p>
 <div class="eq">$$F(s)=(\sigma+a)+j\omega,\qquad |F(s)|=\sqrt{(\sigma+a)^2+\omega^2},\qquad \angle F(s)=\tan^{-1}\frac{\omega}{\sigma+a}$$
@@ -151,8 +162,7 @@ $$\textbf{Angle: }\ \angle KG(s)H(s)=\pm180^\circ(2k+1),\ k=0,1,2,\dots\qquad \t
 <div class="eq">$$M\angle\theta=\frac{\sqrt{20}}{5\sqrt{17}}\angle(116.6^\circ-126.9^\circ-104.0^\circ)=0.217\angle-114.3^\circ$$</div>
 <p>\(-114.3^\circ\) is not an odd multiple of \(180^\circ\), so this point is <b>not</b> on the locus of \(F\), whatever the magnitude.</p>
 </section>
-
-<section id="rules"><h2>4. The eight rules</h2>
+<section id="rules" data-nav="idea"><h2>4. The eight rules</h2>
 <ol class="rules">
 <li><b>Number of branches</b>As many branches as open-loop poles or zeros, whichever is higher (normally the \(n\) poles, counting repeats).</li>
 <li><b>Start and end</b>As K goes 0 to ∞ roots move from the poles to the zeros of \(L(s)\). \(n-m\) branches end at ∞.</li>
@@ -181,30 +191,125 @@ $$\textbf{Rule 8: }\ b(s)\frac{da(s)}{ds}-a(s)\frac{db(s)}{ds}=0$$</div>
 <div class="tip"><b>Real-axis trick:</b> mark every real pole and zero, test one point in each gap, count what is to its <u>right</u>. Odd = locus, even = no locus.</div>
 <details><summary>Check yourself: \(L(s)=1/[s(s+4)]\). Is \(s=-1\) on the locus? And \(s=-5\)?</summary><p>\(s=-1\): one real pole (at 0) to its right, odd, so yes. \(s=-5\): two poles to its right, even, so no.</p></details>
 </section>
-
-<section id="examples"><h2>5. Worked examples you can play with</h2>
-<p>Each example has a root locus (left) and a step response at the gain you choose (right). A different K means different poles and a different response, so always say which K you are looking at.</p>
-<div id="exs"></div>
+<section id="sketch" data-nav="idea"><h2>5. How to sketch a root locus</h2>
+<ol><li>Write \(1+KL(s)=0\) and identify \(b(s)/a(s)\).</li><li>Factor and mark every pole (×) and zero (○).</li><li>Count branches (= poles). Note \(n-m\) go to infinity.</li><li>Mark starts (poles) and ends (zeros or ∞).</li><li>Use symmetry about the real axis.</li><li>Find real-axis segments (odd to the right).</li><li>If \(n\gt m\), compute asymptote centroid and angles.</li><li>Solve \(b\,a'-a\,b'=0\) for break points and check each is valid.</li><li>Use Routh for the stable K range and the \(j\omega\) crossing.</li><li>Draw branches with arrows showing K increasing.</li><li>State LHP or RHP, then judge damping and speed.</li></ol>
+<p>Not every step is needed every time. If a rule does not apply (e.g. no asymptotes when \(n=m\)), say so and move on.</p>
+<p>Full sketches are worked in the Examples part: Example 3 (asymptotes), Example 4 (Routh and imaginary-axis crossing) and Example 5 (break-away and break-in).</p></section>
+<section id="matlab" data-nav="idea"><h2>6. Root locus with MATLAB</h2>
+<div class="eq">$$1+KL(s)=1+K\frac{(s+z_1)\cdots(s+z_m)}{(s+p_1)\cdots(s+p_n)}=1+K\frac{\text{num}}{\text{den}}=0$$</div>
+<p>The command <code>rlocus(tf(num, den))</code> plots the locus. Example: \(\dfrac{K(s+3)}{s(s+1)(s^2+4s+16)}\):</p>
+<div class="eq"><code>num = [1 3];<br>den = [1 5 20 16 0];<br>rlocus(tf(num, den))</code></div>
+<p>You can also use the <b>Control System Designer</b> GUI (formerly SISOTool): <code>sisotool(tf(num, den))</code>, a great help when designing a controller with the root locus method. Use MATLAB to check your hand sketch, not replace it. The live plots in the Examples and Gallery parts play the same role in your browser.</p>
 </section>
+<div class="partbar" data-nav="examples">Part 2 &middot; Worked examples</div>
+<section id="examples" data-nav="examples"><h2>7. Examples: question and answer</h2>
+<p>Each example states the <b>Question</b> first, then the <b>Answer</b> with a live plot. A different K means different poles and a different response, so the plots always show K. Cover the answer and try it yourself first.</p>
+<div class="ctl"><button class="chip" id="ta" aria-pressed="false">Hide all answers</button></div>
 
-<section id="design"><h2>6. Controllers and a full design</h2>
+<article class="qa" id="ex1"><header><span class="tag">Example 1</span><h3>A gain sweep on a second-order plant</h3></header>
+<div class="q"><span class="lab">Question</span>
+<p>A unity-feedback loop has \(KG(s)=\dfrac{K}{s(s+4)}\). Find the closed-loop poles as K increases from 0 and say how the response changes.</p></div>
+<div class="a"><span class="lab">Answer</span>
+<div class="eq">$$\frac{Y}{R}=\frac{K}{s^2+4s+K},\qquad s_{1,2}=-2\pm\sqrt{4-K}$$</div>
+<p>At \(K=0\) the poles are the open-loop poles \(0\) and \(-4\). They are real up to \(K=4\), then split vertically. The real part stays at \(-2\), so \(T_s\approx4/2=2\) s for every underdamped response.</p>
+<div class="tw"><table><tr><th>K</th><th>Poles</th><th>Response</th></tr>
+<tr><td>0</td><td>\(0,\ -4\)</td><td>Open-loop poles</td></tr>
+<tr><td>1</td><td>\(-0.27,\ -3.73\)</td><td>Overdamped</td></tr>
+<tr><td>4</td><td>\(-2,\ -2\)</td><td>Critically damped</td></tr>
+<tr><td>8</td><td>\(-2\pm j2\)</td><td>Underdamped</td></tr>
+<tr><td>20</td><td>\(-2\pm j4\)</td><td>More underdamped</td></tr></table></div>
+<div class="w"></div></div></article>
+
+<article class="qa" id="ex2"><header><span class="tag">Example 2</span><h3>A loop that is unstable for every K</h3></header>
+<div class="q"><span class="lab">Question</span>
+<p>For \(L(s)=\dfrac{1}{(s+1)(s-2)}\), is the closed loop stable for any \(K\gt0\)?</p></div>
+<div class="a"><span class="lab">Answer</span>
+<p><b>No.</b> The characteristic equation is \(s^2-s+(K-2)=0\), so the poles are \(s=[1\pm\sqrt{9-4K}]/2\). The poles always sum to \(+1\), so at least one is in the RHP for every \(K\gt0\). The real-axis segment is \([-1,2]\) and the branches meet at \(s=0.5\).</p>
+<div class="w"></div></div></article>
+
+<article class="qa" id="ex3"><header><span class="tag">Example 3</span><h3>Branches, real axis and asymptotes</h3></header>
+<div class="q"><span class="lab">Question</span>
+<div class="eq">$$L(s)=\frac{s+10}{s(s^2+8s+32)}$$</div>
+<p>Find the number of branches, where they start and end, the real-axis segment, the asymptotes and the stable range of K.</p></div>
+<div class="a"><span class="lab">Answer</span>
+<ul><li><b>Poles and zero:</b> poles \(0,\ -4\pm j4\), zero \(-10\), so \(n=3,\ m=1\).</li>
+<li><b>Rules 1 and 2:</b> 3 branches. One ends at \(-10\), two go to infinity.</li>
+<li><b>Rule 5:</b> the real-axis segment is \([-10,0]\).</li>
+<li><b>Rule 6:</b> \(\alpha=\dfrac{(0-4-4)-(-10)}{2}=1\), \(\phi=90^\circ,\ 270^\circ\).</li>
+<li><b>Stability (Routh):</b> \(s^3+8s^2+(32+K)s+10K=0\) is stable for \(0\lt K\lt128\).</li></ul>
+<div class="w"></div></div></article>
+
+<article class="qa" id="ex4"><header><span class="tag">Example 4</span><h3>Imaginary-axis crossing with Routh</h3></header>
+<div class="q"><span class="lab">Question</span>
+<div class="eq">$$L(s)=\frac{1}{s(s^2+6s+25)}$$</div>
+<p>Find the asymptotes, the stable range of K, the \(j\omega\) crossing and any break points.</p></div>
+<div class="a"><span class="lab">Answer</span>
+<ul><li><b>Asymptotes:</b> \(n=3,\ m=0\), \(\alpha=\dfrac{(0-3-3)-0}{3}=-2\), \(\phi=60^\circ,\ 180^\circ,\ 300^\circ\).</li>
+<li><b>Routh</b> for \(s^3+6s^2+25s+K=0\):</li></ul>
+<div class="tw"><table><tr><td>\(s^3\)</td><td>\(1\)</td><td>\(25\)</td></tr><tr><td>\(s^2\)</td><td>\(6\)</td><td>\(K\)</td></tr><tr><td>\(s^1\)</td><td>\(\dfrac{150-K}{6}\)</td><td>\(0\)</td></tr><tr><td>\(s^0\)</td><td>\(K\)</td><td></td></tr></table></div>
+<ul><li><b>Stable range:</b> \(0\lt K\lt150\).</li>
+<li><b>Crossing:</b> at \(K=150\), \(s=j\omega\) gives \(\omega=\pm5\), so the locus crosses at \(s=\pm j5\).</li>
+<li><b>Break points:</b> \(3s^2+12s+25=0\) gives \(s=-2\pm j2.08\), which is off the real axis, so there is none.</li></ul>
+<p>Slide K past 150 and watch the poles enter the RHP.</p>
+<div class="w"></div></div></article>
+
+<article class="qa" id="ex5"><header><span class="tag">Example 5</span><h3>Break-away and break-in</h3></header>
+<div class="q"><span class="lab">Question</span>
+<div class="eq">$$L(s)=\frac{s+3}{s(s+1)}$$</div>
+<p>Find the real-axis segments, the break-away and break-in points, and the gain at each.</p></div>
+<div class="a"><span class="lab">Answer</span>
+<ul><li><b>Rule 5:</b> \([-1,0]\) and \((-\infty,-3]\).</li>
+<li><b>Rule 8:</b> \(b\,a'-a\,b'=0\) gives \(s^2+6s+3=0\), so \(s=-3\pm\sqrt6\).</li>
+<li><b>Break-away:</b> \(s=-0.551\), at \(K\approx0.101\).</li>
+<li><b>Break-in:</b> \(s=-5.449\), at \(K\approx9.899\).</li></ul>
+<p>Between the two, the complex branches lie on the circle \(|s+3|=\sqrt6\).</p>
+<div class="w"></div></div></article>
+
+<article class="qa" id="ex6"><header><span class="tag">Example 6</span><h3>A locus with no real-axis part</h3></header>
+<div class="q"><span class="lab">Question</span>
+<div class="eq">$$L(s)=\frac{(s+4)^2}{(s+1)^2}$$</div>
+<p>Which part of the real axis is on the locus? Where do the branches start and end?</p></div>
+<div class="a"><span class="lab">Answer</span>
+<p><b>None.</b> Every real point has an even number of poles and zeros to its right (0, 2 or 4). The two branches leave the double pole at \(-1\) as a pair and swing around to meet at the double zero \(-4\). Since \(n=m\), there are no asymptotes.</p>
+<div class="w"></div></div></article>
+</section>
+<div class="partbar" data-nav="design">Part 3 &middot; Design problems</div>
+<section id="design" data-nav="design"><h2>8. Design problems</h2>
+<p>Here you choose a controller so the loop meets a goal. Each problem has a <b>Problem</b> statement and a <b>Solution</b> with live plots.</p>
 <div class="tw"><table><tr><th>Controller</th><th>Effect on poles/zeros</th><th>Typical purpose</th></tr>
 <tr><td>P: \(k_p\)</td><td>None, only the gain</td><td>Slide along the existing locus</td></tr>
 <tr><td>PD: \(k_p+k_Ds\)</td><td>Adds a zero</td><td>Pulls the locus into the LHP, better damping</td></tr>
 <tr><td>Lead: \(K\frac{s+z}{s+p}\), \(p\gt z\gt0\)</td><td>Zero closer to the origin; approximates PD</td><td>For a fixed error coefficient, moves the locus left, improves damping</td></tr>
-<tr><td>Lag: \(K\frac{s+z}{s+p}\), \(z\gt p\gt0\)</td><td>Pole closer to the origin; approximates PI</td><td>For a fixed speed of response, moves the locus right; improves steady-state error via low-frequency gain; typically degrades stability</td></tr></table></div>
+<tr><td>Lag: \(K\frac{s+z}{s+p}\), \(z\gt p\gt0\)</td><td>Pole closer to the origin; approximates PI</td><td>Better steady-state error through low-frequency gain; typically degrades stability</td></tr></table></div>
 <p>These are trends, not guarantees. Always inspect the actual compensated locus.</p>
-<h3>P vs PD on a double integrator, \(G=1/s^2\)</h3>
-<p>PD: \(1+[k_p+k_Ds]\dfrac{1}{s^2}=0\). Define \(K=k_D\) and pick \(k_p/k_D=1\): \(L(s)=\dfrac{s+1}{s^2}\). The added zero pulls the locus into the left half-plane, a point of general importance when designing a compensator.</p>
-<div id="pd"></div>
-<h3>Lead compensation: \(G=\dfrac{1}{(s+1)(s+4)}\)</h3>
-<p>With \(D=K\) the asymptote centroid is \(\alpha=-2.5\). With \(D(s)=K\dfrac{s+6}{s+12}\) it moves to \(\alpha=-5.5\) and the locus bends left.</p>
-<div id="lead"></div>
-<h3>Lag compensation: same plant</h3>
-<p>With \(D(s)=K\dfrac{s+0.8}{s+0.08}\) the centroid is \(\alpha=-2.14\): the locus shifts slightly right, trading stability for steady-state accuracy.</p>
-<div id="lag"></div>
-<h3>Design target: \(\zeta=0.5,\ \omega_n=5\) for \(G(s)=\dfrac{1}{s(s+2)}\)</h3>
-<p>Goal: place the closed-loop poles where the response has \(\zeta=0.5\) and \(\omega_n=5\). First test a proportional controller \(G_c=K\), then a lead \(G_c=K\frac{s+2}{s+p}\).</p>
+
+<article class="qa" id="dp1"><header><span class="tag">Problem 1</span><h3>P vs PD on a double integrator</h3></header>
+<div class="q"><span class="lab">Problem</span>
+<p>The plant is \(G=1/s^2\). Show why P control alone cannot give a decaying response, then show how PD fixes it.</p></div>
+<div class="a"><span class="lab">Solution</span>
+<p><b>P control:</b> \(s^2+k_p=0\) gives poles \(\pm j\sqrt{k_p}\). They stay on the \(j\omega\) axis for every \(k_p\), so the response never decays.</p>
+<div id="pd0"></div>
+<p><b>PD control:</b> \(1+(k_p+k_Ds)\dfrac1{s^2}=0\). Set \(K=k_D\) and \(k_p/k_D=1\). The loop becomes the one below, and the added zero at \(-1\) pulls the locus into the left half-plane.</p>
+<div id="pd"></div></div></article>
+
+<article class="qa" id="dp2"><header><span class="tag">Problem 2</span><h3>Lead compensation</h3></header>
+<div class="q"><span class="lab">Problem</span>
+<p>The plant is \(G=\dfrac{1}{(s+1)(s+4)}\). Compare \(D=K\) with the lead \(D(s)=K\dfrac{s+6}{s+12}\). Where does the asymptote centroid go?</p></div>
+<div class="a"><span class="lab">Solution</span>
+<p>With \(D=K\) the centroid is \(\alpha=-2.5\). With the lead it moves to \(\alpha=-5.5\), so the locus bends left.</p>
+<div id="lead"></div></div></article>
+
+<article class="qa" id="dp3"><header><span class="tag">Problem 3</span><h3>Lag compensation</h3></header>
+<div class="q"><span class="lab">Problem</span>
+<p>Same plant. Use the lag \(D(s)=K\dfrac{s+0.8}{s+0.08}\). What happens to the locus?</p></div>
+<div class="a"><span class="lab">Solution</span>
+<p>The centroid becomes \(\alpha=-2.14\), so the locus shifts slightly right. That trades some stability for better steady-state accuracy.</p>
+<div id="lag"></div></div></article>
+
+<article class="qa" id="dp4"><header><span class="tag">Problem 4</span><h3>Design for \(\zeta=0.5,\ \omega_n=5\)</h3></header>
+<div class="q"><span class="lab">Problem</span>
+<p>For \(G(s)=\dfrac{1}{s(s+2)}\), design \(G_c(s)\) so the closed-loop poles give \(\zeta=0.5\) and \(\omega_n=5\). First test \(G_c=K\), then a lead \(G_c=K\frac{s+2}{s+p}\).</p></div>
+<div class="a"><span class="lab">Solution</span>
 <div class="steps">
 <div class="step"><span class="sn">1</span><div><h4>Find the desired poles</h4><p>Put \(\zeta\) and \(\omega_n\) into the standard second-order polynomial and solve.</p>
 <div class="eq">$$s^2+5s+25=0\;\Rightarrow\; s_d=-2.5\pm j4.33$$</div><p class="note">Design point: \(s_d=-2.5+j4.33\).</p></div></div>
@@ -217,40 +322,19 @@ $$\angle L(s_d)=-216.6^\circ\ne\pm180^\circ$$</div><p class="note">\(s_d\) is no
 <div class="eq">$$\tan60^\circ=\frac{4.33}{p-2.5}\;\Rightarrow\; p=5$$</div></div></div>
 <div class="step"><span class="sn">5</span><div><h4>Choose K from the magnitude condition</h4><p>Multiply the lengths of the vectors from the poles to \(s_d\).</p>
 <div class="eq">$$K=|s_d|\,|s_d+5|=5\cdot5=25$$</div></div></div>
-<div class="step res"><span class="sn">✓</span><div><h4>Result</h4>
+<div class="step res"><span class="sn">&#10003;</span><div><h4>Result</h4>
 <div class="eq">$$G_c(s)=25\,\frac{s+2}{s+5}$$</div>
 <p>The closed loop is \(s^2+5s+25=0\), so the poles land on \(s_d\).</p>
 <ul class="kpi"><li><b>0.5</b>\(\zeta\)</li><li><b>5</b>\(\omega_n\) (rad/s)</li><li><b>16.3%</b>\(M_p\)</li><li><b>1.6 s</b>\(T_s\) (2%)</li></ul></div></div>
 </div>
 <p>Plot A is P control (locus on \(\sigma=-1\), gold diamond target out of reach). Plot B is the lead compensator: the locus passes through the target at \(K=25\).</p>
-<div id="ds"></div>
+<div id="ds"></div></div></article>
 </section>
-
-<section id="sketch"><h2>7. How to sketch a root locus</h2>
-<ol><li>Write \(1+KL(s)=0\) and identify \(b(s)/a(s)\).</li><li>Factor and mark every pole (×) and zero (○).</li><li>Count branches (= poles). Note \(n-m\) go to infinity.</li><li>Mark starts (poles) and ends (zeros or ∞).</li><li>Use symmetry about the real axis.</li><li>Find real-axis segments (odd to the right).</li><li>If \(n\gt m\), compute asymptote centroid and angles.</li><li>Solve \(b\,a'-a\,b'=0\) for break points and check each is valid.</li><li>Use Routh for the stable K range and the \(j\omega\) crossing.</li><li>Draw branches with arrows showing K increasing.</li><li>State LHP or RHP, then judge damping and speed.</li></ol>
-<p>Not every step is needed every time. If a rule does not apply (e.g. no asymptotes when \(n=m\)), say so and move on.</p>
-<h3>Full sketch A: \(L(s)=\dfrac{s+10}{s(s^2+8s+32)}\)</h3>
-<p>Zero \(-10\); poles \(0,\,-4\pm j4\). Rule 1: 3 branches. Rule 2: one ends at \(-10\), two go to ∞. Rule 3: the branches from \(-4\pm j4\) are a conjugate pair. Rule 4: no self-crossing. Rule 5: \(-10\le s\le0\) (one real pole to its right). Rule 6: \(\alpha=1\), \(\phi=90^\circ,270^\circ\). Live as Example 3.</p>
-<h3>Full sketch B: \(L(s)=\dfrac{1}{s(s^2+6s+25)}\)</h3>
-<p>No zeros (\(m=0\)), \(n=3\) poles \(0,\,-3\pm j4\).</p>
-<ul><li><b>Rule 1:</b> 3 branches starting at the poles.</li><li><b>Rule 5:</b> real axis to the left of \(0\).</li><li><b>Rule 6:</b> \(\alpha=\dfrac{(0-3-3)-0}{3}=-2\), \(\phi=\dfrac{180^\circ+360^\circ(l-1)}{3}=60^\circ,180^\circ,300^\circ\).</li><li><b>Rule 7 (Routh):</b> \(s^3+6s^2+25s+K=0\).</li></ul>
-<div class="tw"><table><tr><td>\(s^3\)</td><td>\(1\)</td><td>\(25\)</td></tr><tr><td>\(s^2\)</td><td>\(6\)</td><td>\(K\)</td></tr><tr><td>\(s^1\)</td><td>\(\dfrac{150-K}{6}\)</td><td>\(0\)</td></tr><tr><td>\(s^0\)</td><td>\(K\)</td><td></td></tr></table></div>
-<p>Stable for \(0\lt K\lt150\). At \(K=150\), \(s=j\omega\): \((K-6\omega^2)+j(25\omega-\omega^3)=0\Rightarrow\omega=\pm5,\ K=6\omega^2=150\). So the locus crosses at \(s=\pm j5\).</p>
-<ul><li><b>Rule 8:</b> \(a=s(s^2+6s+25)\), \(a'=3s^2+12s+25\), \(b=1,\ b'=0\). Then \(3s^2+12s+25=0\Rightarrow s=-2\pm j2.08\): not on the real axis, so <b>no</b> break-in or break-away point.</li></ul>
-<h3>Full sketch C: break-away and break-in, \(L(s)=\dfrac{s+3}{s(s+1)}\)</h3>
-<p>Rule 5: \(-1\le s\le0\) and \(s\le-3\). Rule 8: \(b=s+3,\ a=s^2+s\): \((s+3)(2s+1)-(s^2+s)=s^2+6s+3=0\Rightarrow s=-3\pm\sqrt6\). \(s=-0.551\): break-away (\(K=0.101\)). \(s=-5.449\): break-in (\(K=9.899\)). The complex branches lie on the circle \(|s+3|=\sqrt6\). Live as Example 5.</p>
-</section>
-
-<section id="matlab"><h2>8. Root locus with MATLAB</h2>
-<div class="eq">$$1+KL(s)=1+K\frac{(s+z_1)\cdots(s+z_m)}{(s+p_1)\cdots(s+p_n)}=1+K\frac{\text{num}}{\text{den}}=0$$</div>
-<p>The command <code>rlocus(tf(num, den))</code> plots the locus. Example: \(\dfrac{K(s+3)}{s(s+1)(s^2+4s+16)}\):</p>
-<div class="eq"><code>num = [1 3];<br>den = [1 5 20 16 0];<br>rlocus(tf(num, den))</code></div>
-<p>You can also use the <b>Control System Designer</b> GUI (formerly SISOTool): <code>sisotool(tf(num, den))</code>, a great help when designing a controller with the root locus method. Use MATLAB to check your hand sketch, not replace it. The live gallery below plays the same role in your browser.</p>
-<h3>Gallery: twelve root loci from the lecture</h3>
-<div class="ex"><div class="ctl"><label for="gs">Choose a system</label><select id="gs"></select></div><div class="eq" id="gl"></div><div id="gw"></div></div>
-</section>
-
-<section id="sheet"><h2>9. Formula sheet</h2>
+<div class="partbar" data-nav="gallery">Part 4 &middot; Gallery and reference</div>
+<section id="gallery" data-nav="gallery"><h2>9. Gallery: twelve root loci from the lecture</h2>
+<p>Pick a system and drag K to explore it.</p>
+<div class="ex"><div class="ctl"><label for="gs">Choose a system</label><select id="gs"></select></div><div class="eq" id="gl"></div><div id="gw"></div></div></section>
+<section id="sheet" data-nav="sheet"><h2>10. Formula sheet</h2>
 <div class="tw"><table><tr><th>Topic</th><th>Formula</th></tr>
 <tr><td>Closed loop</td><td>\(\dfrac{C}{R}=\dfrac{KG}{1+KGH}\); characteristic \(1+KL=0\); \(a(s)+Kb(s)=0\)</td></tr>
 <tr><td>Angle / magnitude</td><td>\(\angle KGH=\pm180^\circ(2k+1)\); \(|KGH|=1\), i.e. \(K=1/|L|\)</td></tr>
@@ -264,8 +348,7 @@ $$\angle L(s_d)=-216.6^\circ\ne\pm180^\circ$$</div><p class="note">\(s_d\) is no
 <tr><td>Lead / lag</td><td>\(D=K\dfrac{s+z}{s+p}\): lead \(p\gt z\gt0\), lag \(z\gt p\gt0\)</td></tr>
 <tr><td>Lead design (this example)</td><td>\(G_c=25\dfrac{s+2}{s+5}\) for \(\zeta=0.5,\ \omega_n=5\) on \(\frac{1}{s(s+2)}\)</td></tr></table></div>
 </section>
-
-<section id="oops"><h2>10. Common mistakes</h2>
+<section id="oops" data-nav="sheet"><h2>11. Common mistakes</h2>
 <ul><li>Mixing up open-loop poles (starts) with closed-loop poles (the moving roots).</li><li>Counting branches by zeros. Branches = open-loop poles (or zeros if more).</li><li>Counting poles and zeros to the <u>left</u> in the real-axis rule. Use the right.</li><li>Measuring asymptote angles from the wrong axis. They are from the positive real axis.</li><li>Keeping a complex or off-locus root as a break point.</li><li>Assuming one pole moving left fixes everything. Check all poles and the real response.</li><li>Calling a \(j\omega\)-axis crossing asymptotically stable. It is marginal.</li><li>Comparing step responses without stating K.</li></ul>
 <details><summary>Quick exam checklist</summary><p>Every pole and zero included (with repeats)? Branches counted? Real axis tested to the right? \(n-m\) used for asymptotes? Centroid = poles minus zeros? Break points real, on the locus, \(K\ge0\)? Routh used for the stable range? LHP or RHP stated? Gain K and input stated for any time response?</p></details>
 <footer>Built from the MECE 352 Lecture 8 slides (Dr. Mohamed W. Mehrez, Qatar University). Plots are computed live from each transfer function; the stable range for Example 3 (K &lt; 128) is an extra Routh result added here.</footer>
@@ -326,15 +409,15 @@ const E=[
 {id:'ex4',h:'Example 4: imaginary-axis crossing with Routh',L:String.raw`L(s)=\frac{1}{s(s^2+6s+25)}`,a:[1,6,25,0],b:[1],Kmax:250,K0:50,marks:[50,150,200],xr:[-8,4],yr:[-9,9],t:String.raw`\(s^3+6s^2+25s+K=0\). Routh gives stability for \(0\lt K\lt150\); at \(K=150\) the locus crosses at \(s=\pm j5\). Asymptotes: \(\alpha=-2\), \(\phi=60^\circ,180^\circ,300^\circ\). No break points (\(3s^2+12s+25=0\) gives \(-2\pm j2.08\), off the axis). Slide K past 150 and watch the poles enter the RHP.`},
 {id:'ex5',h:'Example 5: break-away and break-in',L:String.raw`L(s)=\frac{s+3}{s(s+1)}`,a:[1,1,0],b:[1,3],Kmax:30,K0:1,marks:[0.101,1,9.899],xr:[-9,2],yr:[-5,5],t:String.raw`\(b\,a'-a\,b'=0\) gives \(s^2+6s+3=0\), so \(s=-3\pm\sqrt6\). Break-away at \(-0.551\) (\(K\approx0.101\)) on \([-1,0]\), break-in at \(-5.449\) (\(K\approx9.899\)) on \((-\infty,-3]\). The complex part is the circle \(|s+3|=\sqrt6\).`},
 {id:'ex6',h:'Example 6: no real-axis locus (two poles, two zeros)',L:String.raw`L(s)=\frac{(s+4)^2}{(s+1)^2}`,a:[1,2,1],b:[1,8,16],Kmax:30,K0:2,marks:[0.5,2,10],xr:[-6,1],yr:[-4,4],t:String.raw`Every real point has an even number of poles and zeros to its right, so no part of the real axis is on the locus. The two branches leave \(-1\) as a pair and swing around to meet at the double zero \(-4\); \(n=m\), so there are no asymptotes.`}];
-widget($('#ex1 .wgt'),{a:[1,4,0],b:[1],Kmax:25,K0:8,marks:[1,4,8,20],xr:[-5,1],yr:[-5,5]});
-$('#exs').innerHTML=E.map(e=>`<div class="ex" id="${e.id}"><h3 style="margin-top:0">${e.h}</h3><div class="eq">$$${e.L}$$</div><p>${e.t}</p><div class="w"></div></div>`).join('');
+widget($('#ex1 .w'),{a:[1,4,0],b:[1],Kmax:25,K0:8,marks:[1,4,8,20],xr:[-5,1],yr:[-5,5]});
 E.forEach(e=>widget($('#'+e.id+' .w'),e));
 const tg=[-2.5,4.33];
-$('#ds').innerHTML=`<div class="ex"><h3 style="margin-top:0">A: P control on \\(G=1/[s(s+2)]\\)</h3><p>The locus is a vertical line at \\(\\sigma=-1\\). The gold diamond target is nowhere near it.</p><div class="w"></div></div><div class="ex"><h3 style="margin-top:0">B: lead compensator, \\(L=K/[s(s+5)]\\)</h3><p>Set \\(K=25\\) and the poles land on the gold diamond target.</p><div class="w"></div></div>`;
+$('#ds').innerHTML=`<div class="ex"><h3 style="margin-top:0">Plot A: P control on \\(G=1/[s(s+2)]\\)</h3><p>The locus is a vertical line at \\(\\sigma=-1\\). The gold diamond target is nowhere near it.</p><div class="w"></div></div><div class="ex"><h3 style="margin-top:0">Plot B: lead compensator, \\(L=K/[s(s+5)]\\)</h3><p>Set \\(K=25\\) and the poles land on the gold diamond target.</p><div class="w"></div></div>`;
 const ws=document.querySelectorAll('#ds .w');
 widget(ws[0],{a:[1,2,0],b:[1],Kmax:30,K0:5,marks:[1,5,25],xr:[-5,1],yr:[-6,6],target:tg});
 widget(ws[1],{a:[1,5,0],b:[1],Kmax:40,K0:25,marks:[6.25,12,25],xr:[-7,1],yr:[-7,7],target:tg});
 const D3=(id,t,c)=>{$(id).innerHTML=`<div class="ex"><div class="eq">$$${t}$$</div><div class="w"></div></div>`;widget($(id+' .w'),c)};
+D3('#pd0',String.raw`L(s)=\frac{1}{s^2}\ \ (\text{P control})`,{a:[1,0,0],b:[1],Kmax:16,K0:4,marks:[1,4,9],xr:[-3,3],yr:[-4,4]});
 D3('#pd',String.raw`L(s)=\frac{s+1}{s^2}\ \ (\text{PD, zero at }-1)`,{a:[1,0,0],b:[1,1],Kmax:20,K0:4,marks:[1,4,10],xr:[-6,1],yr:[-3,3]});
 D3('#lead',String.raw`D(s)G(s)=K\frac{s+6}{(s+12)(s+1)(s+4)}`,{a:[1,17,64,48],b:[1,6],Kmax:300,K0:60,marks:[20,60,150,300],xr:[-14,2],yr:[-10,10]});
 D3('#lag',String.raw`D(s)G(s)=K\frac{s+0.8}{(s+0.08)(s+1)(s+4)}`,{a:[1,5.08,4.4,0.32],b:[1,0.8],Kmax:60,K0:6,marks:[2,6,20,50],xr:[-6,1],yr:[-6,6]});
@@ -362,7 +445,8 @@ $('.f2',h).innerHTML=stepSVG(res)+'<figcaption>Step response of the pole pair al
 $('.ro',h).innerHTML=w<.05?'<span class="st">Repeated real pole, critically damped (ζ = 1)</span>':stats(P)+`<span>T<sub>p</sub> ≈ ${(Math.PI/w).toFixed(2)} s</span>`};
 $('#s1').oninput=$('#s2').oninput=u;u()}
 const th=$('#th');th.onclick=()=>{const d=document.documentElement,dark=d.dataset.theme?d.dataset.theme=='dark':matchMedia('(prefers-color-scheme:dark)').matches;d.dataset.theme=dark?'light':'dark'};
-const L=[...document.querySelectorAll('nav a')],io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){L.forEach(a=>a.classList.toggle('on',a.getAttribute('href')=='#'+e.target.id))}}),{rootMargin:'-40% 0px -55% 0px'});
-document.querySelectorAll('section').forEach(s=>io.observe(s));
+const L=[...document.querySelectorAll('nav a')],io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){L.forEach(a=>a.classList.toggle('on',a.getAttribute('href')=='#'+e.target.dataset.nav))}}),{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('section[data-nav]').forEach(s=>io.observe(s));
+const ta=$('#ta');ta.onclick=()=>{const h=document.body.classList.toggle('noans');ta.textContent=h?'Show all answers':'Hide all answers';ta.setAttribute('aria-pressed',h)};
 </script></body></html>
 </body></html>
