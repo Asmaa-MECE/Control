@@ -449,5 +449,7 @@ const th=$('#th');th.onclick=()=>{const d=document.documentElement,dark=d.datase
 const L=[...document.querySelectorAll('nav a')],io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){L.forEach(a=>a.classList.toggle('on',a.getAttribute('href')=='#'+e.target.dataset.nav))}}),{rootMargin:'-40% 0px -55% 0px'});
 document.querySelectorAll('section[data-nav]').forEach(s=>io.observe(s));
 const ta=$('#ta');ta.onclick=()=>{const h=document.body.classList.toggle('noans');ta.textContent=h?'Show all answers':'Hide all answers';ta.setAttribute('aria-pressed',h)};
-</script></body></html>
+</script>
+<script data-goatcounter="https://control.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
 </body></html>
