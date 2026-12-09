@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Frequency Response Study Guide</title>
+<meta name="claude:search" content="Interactive study guide for frequency response and Bode plots in control systems (MECE 352 Lecture 9). Drag the frequency to see input and output sinusoids, pick a system to see live Bode plots with gain and phase margins, plus worked examples, lead and lag compensators and a formula sheet.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:wght@600;800&display=swap" rel="stylesheet">
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['$$','$$']]},svg:{fontCache:'global'}};</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js" async></script>
+<style>
+:root{--bg:#f6f9f7;--card:#fff;--ink:#14262e;--mut:#556a70;--line:#d5e0dc;--ac:#0e7a6a;--ac2:#c77b00;--bad:#c4372c;--b1:#2a5db0;--b2:#a23f9b;--grid:#e3ebe8;--soft:#e6f3ef;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1a1e;--card:#162429;--ink:#e3eeea;--mut:#98b0b0;--line:#2a3d42;--ac:#4fd1b8;--ac2:#f0b04a;--bad:#ff7b6b;--b1:#7aa8ff;--b2:#e08ad8;--grid:#22343a;--soft:#1b3a38}}
+:root[data-theme=dark]{--bg:#0f1a1e;--card:#162429;--ink:#e3eeea;--mut:#98b0b0;--line:#2a3d42;--ac:#4fd1b8;--ac2:#f0b04a;--bad:#ff7b6b;--b1:#7aa8ff;--b2:#e08ad8;--grid:#22343a;--soft:#1b3a38}
+html{scroll-behavior:smooth;scroll-padding-top:calc(60px + env(safe-area-inset-top,0px))}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Atkinson Hyperlegible",system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque","Atkinson Hyperlegible",system-ui,sans-serif;line-height:1.15;margin:0 0 .5em}
+h1{font-size:clamp(2.2rem,6vw,3.8rem);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(1.6rem,3.5vw,2.1rem);font-weight:800}
+h3{font-size:1.2rem;font-weight:600;margin-top:1.4em}
+nav{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+nav div{display:flex;gap:.25rem;overflow-x:auto;padding:.5rem 1rem;max-width:1000px;margin:auto;align-items:center}
+nav a{white-space:nowrap;text-decoration:none;color:var(--mut);padding:.3rem .7rem;border-radius:99px;font-size:.92rem}
+nav a:hover,nav a.on{background:var(--soft);color:var(--ink)}
+main{max-width:1000px;margin:auto;padding:0 1rem 4rem}
+section{padding:2.5rem 0 1rem;border-bottom:1px solid var(--line)}
+.lead{font-size:1.2rem;max-width:42rem;color:var(--mut)}
+p,li{max-width:46rem}
+.eq{background:var(--soft);border-left:4px solid var(--ac);padding:.5rem 1rem;border-radius:0 10px 10px 0;margin:1rem 0;overflow-x:auto;max-width:46rem}
+.eq mjx-container[display=true]{margin:.5em 0!important;text-align:left!important}
+.tip{border:2px dashed var(--ac2);border-radius:12px;padding:.7rem 1rem;margin:1rem 0;max-width:46rem}
+.tip b{color:var(--ac2)}
+.tw{overflow-x:auto;margin:1rem 0}
+table{border-collapse:collapse;width:100%;font-size:.95rem;background:var(--card);border:1px solid var(--line)}
+th,td{border-bottom:1px solid var(--line);padding:.5rem .7rem;text-align:left;vertical-align:top}
+th{background:var(--soft)}
+.ex{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1.2rem;margin:1.2rem 0}
+.wg{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:.8rem}
+figure{margin:0}figcaption{font-size:.85rem;color:var(--mut)}
+svg{width:100%;height:auto;display:block}
+.wg svg{background:var(--bg);border:1px solid var(--line);border-radius:10px}
+mjx-container svg{background:none;border:0;display:inline-block;width:auto}
+.gr{stroke:var(--grid);stroke-width:1}.ax{stroke:var(--mut);stroke-width:1.3}.tk,.al{fill:var(--mut);font:11px system-ui,sans-serif}
+.ctl{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center;margin:.9rem 0 .4rem}
+.ctl label{font-weight:700;min-width:9rem}
+.ctl input,.ctl select{flex:1 1 200px;accent-color:var(--ac);height:28px}
+.ctl select{height:auto;padding:.4rem;font:inherit;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px}
+.chip{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:.25rem .8rem;font:inherit;font-size:.9rem;cursor:pointer}
+.chip:hover{border-color:var(--ac)}
+.chip:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,nav a:focus-visible{outline:3px solid var(--ac2);outline-offset:2px}
+.ro{display:flex;flex-wrap:wrap;gap:.5rem 1.2rem;font-size:.95rem;align-items:center}
+.st{padding:.15rem .7rem;border-radius:99px;font-weight:700;font-size:.88rem;background:var(--soft);color:var(--ac)}
+.st.bad{background:color-mix(in srgb,var(--bad) 18%,transparent);color:var(--bad)}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.6rem 1rem;margin:.8rem 0;max-width:46rem}
+summary{cursor:pointer;font-weight:700}
+sub{font-size:.7em;line-height:0;vertical-align:baseline;position:relative;top:.3em}
+code{font-family:ui-monospace,Menlo,monospace;background:var(--soft);padding:.05rem .35rem;border-radius:5px;font-size:.92em}
+#th{float:right}
+.paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.8rem;margin:1.5rem 0 .5rem}
+.paths a{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1rem;text-decoration:none;color:var(--ink)}
+.paths a:hover{border-color:var(--ac)}
+.paths b{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:1.1rem}
+.paths span{color:var(--mut);font-size:.95rem}
+.qa{border:1px solid var(--line);border-radius:18px;margin:1.4rem 0;overflow:hidden;background:var(--card)}
+.qa>header{padding:.8rem 1.2rem;display:flex;gap:.8rem;align-items:center;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.qa>header h3{margin:0}
+.tag{background:var(--ac);color:var(--bg);border-radius:99px;padding:.15rem .75rem;font-weight:700;font-size:.85rem}
+.q{background:var(--soft);padding:1rem 1.2rem}.a{padding:1rem 1.2rem;min-width:0}
+.lab{display:block;font:800 .85rem/1 "Bricolage Grotesque",sans-serif;margin-bottom:.6rem;color:var(--ac)}
+.a .lab{color:var(--ink)}
+.q p,.a p{margin:.4rem 0}.q .eq{background:var(--card)}
+.noans .a{display:none}
+footer{padding:2rem 0;color:var(--mut);font-size:.9rem}
+</style></head><body>
+<nav><div><a href="#top">Start</a><a href="#learn">Learn</a><a href="#plot">Bode plotter</a><a href="#examples">Examples</a><a href="#sheet">Reference</a><button class="chip" id="th" aria-label="Toggle dark mode">&#9680; Theme</button></div></nav>
+<main>
+<section id="top" data-nav="top">
+<h1>Sweep the frequency.<br>Read the Bode plot.</h1>
+<p class="lead">A study guide for MECE 352 Lecture 9: frequency response. Drag the input frequency and watch the output shrink and lag, then explore live Bode plots with gain and phase margins.</p>
+<div class="paths"><a href="#learn"><b>Learn the method</b><span>Sinusoidal response, Bode classes, margins, lead and lag.</span></a><a href="#plot"><b>Bode plotter</b><span>Eight systems and a gain slider with live margins.</span></a><a href="#examples"><b>Worked examples</b><span>Four problems with a Question and an Answer.</span></a><a href="#sheet"><b>Formula sheet</b><span>Everything on one page, plus common mistakes.</span></a></div>
+</section>
+
+<section id="learn" data-nav="learn"><h2>1. Steady-state response to a sine</h2>
+<p>For a <b>stable</b> LTI system \(G(s)\) and the input \(u=A\sin\omega t\), the output settles to a sinusoid of the same frequency. Only the amplitude and phase change:</p>
+<div class="eq">$$y_{ss}(t)=A\,|G(j\omega)|\,\sin\!\big(\omega t+\angle G(j\omega)\big),\qquad G(j\omega)=G(s)\big|_{s=j\omega}$$</div>
+<ul><li>\(|G(j\omega)|\) is the amplitude ratio output/input. \(\angle G(j\omega)\) is the phase shift of the output.</li><li>A constant input is \(\omega=0\), so \(y_{ss}=A\,G(0)\) (the DC gain).</li><li>\(G(j\omega)\) can also be measured experimentally with sinusoidal inputs.</li></ul>
+<div class="ex"><h3 style="margin-top:0">Motivation: \(G(s)=\dfrac1{s+1}\)</h3>
+<div class="eq">$$|G(j\omega)|=\frac1{\sqrt{1+\omega^2}},\qquad \angle G(j\omega)=-\tan^{-1}\omega$$</div>
+<p>Slide \(\omega\). At \(\omega=2\) the slide gives \(y_{ss}=0.447\sin(2t-63.4^\circ)\).</p>
+<div class="ctl"><label>Frequency ω = <span id="wv"></span> rad/s</label><input type="range" id="tw" min="-1" max="1.3" step="0.01" value="0.3" aria-label="Input frequency"></div>
+<figure id="tf"></figure><div class="ro" id="tr"></div></div>
+
+<h2 style="margin-top:2rem">2. Bode plot and the three classes of factors</h2>
+<p>A Bode diagram has two graphs against \(\omega\) on a log scale: the magnitude \(20\log|G(j\omega)|\) in dB, and the phase \(\angle G(j\omega)\). Because \(\log\frac{AB}{CD}=\log A+\log B-\log C-\log D\), the dB magnitudes and the phases of the factors simply add.</p>
+<div class="tw"><table><tr><th>Factor</th><th>Break</th><th>Magnitude slope</th><th>Phase</th></tr>
+<tr><td>Class 1: \(K_0(j\omega)^n\)</td><td>none</td><td>\(20n\) dB/dec, through \(20\log K_0\) at \(\omega=1\)</td><td>\(n\times90^\circ\), flat</td></tr>
+<tr><td>Class 2: \((j\omega\tau+1)^{\pm1}\)</td><td>\(\omega_b=1/\tau\)</td><td>\(\pm20\) dB/dec after the break; exact is 3 dB off at \(\omega_b\)</td><td>\(\pm45^\circ/\)dec from \(0.1\omega_b\) to \(10\omega_b\), \(\pm45^\circ\) at \(\omega_b\)</td></tr>
+<tr><td>Class 3: \(\big[(j\omega/\omega_n)^2+2\zeta(j\omega/\omega_n)+1\big]^{\pm1}\)</td><td>\(\omega_n\)</td><td>\(\pm40\) dB/dec; peak near \(\omega_n\) set by \(\zeta\)</td><td>\(\pm180^\circ\), \(\pm90^\circ/\)dec</td></tr></table></div>
+<p>For exponent \(-1\), \(|G(j\omega_n)|=1/(2\zeta)\), so smaller \(\zeta\) gives a taller peak (the poles sit closer to the \(j\omega\) axis).</p>
+<h3>Sketching a composite Bode plot</h3>
+<ol><li>Write \(L(s)=KG(s)H(s)\) in Bode (time-constant) form.</li><li>List the break frequencies and start one decade below the lowest.</li><li>Low-frequency asymptote: from the Class 1 term, \(K_0(j\omega)^n\).</li><li>At each break, change the slope by \(-20\) (denominator) or \(+20\) (numerator) dB/dec, or \(\mp40\) for a second-order term.</li><li>Phase: start at \(n\times90^\circ\), then each break moves the phase over \(0.1\omega_b\) to \(10\omega_b\).</li></ol>
+
+<h2 style="margin-top:2rem">3. Gain and phase margins</h2>
+<p>A closed-loop pole on the \(j\omega\) axis means \(|L(j\omega)|=1\) and \(\angle L(j\omega)=-180^\circ\).</p>
+<div class="eq">$$G_M=-20\log|L(j\omega_{G_M})|,\ \ \angle L(j\omega_{G_M})=-180^\circ\qquad \Phi_M=180^\circ+\angle L(j\omega_{\Phi_M}),\ \ |L(j\omega_{\Phi_M})|=1$$</div>
+<p>\(\omega_{G_M}\) is the <b>phase-crossover</b> frequency and \(\omega_{\Phi_M}\) is the <b>gain-crossover</b> frequency. For a stable, minimum-phase \(L(s)\) with one crossover of each kind, the closed loop is stable when \(G_M>0\) dB and \(\Phi_M>0\).</p>
+
+<h2 style="margin-top:2rem">4. Lead and lag compensators</h2>
+<div class="tw"><table><tr><th></th><th>Form</th><th>Phase</th><th>Magnitude</th></tr>
+<tr><td>Lead</td><td>\(D=K\frac{s+z}{s+p}\), \(p>z>0\)</td><td>Positive; example \(z=6,p=12\) peaks at \(19.5^\circ\) near \(8.49\) rad/s</td><td>Rises from \(20\log(z/p)=-6\) dB to 0 dB</td></tr>
+<tr><td>Lag</td><td>\(D=K\frac{s+z}{s+p}\), \(z>p>0\)</td><td>Negative; example \(z=0.8,p=0.08\) dips to \(-54.9^\circ\) near \(0.253\) rad/s</td><td>Falls from \(20\log(z/p)=20\) dB to 0 dB: more low-frequency gain</td></tr></table></div>
+<p>The extreme phase of both occurs at \(\omega=\sqrt{zp}\), the geometric mean of the break frequencies.</p>
+</section>
+
+<section id="plot" data-nav="plot"><h2>5. Bode plotter</h2>
+<p>Pick a system and slide the loop gain. The exact curves are computed live, with the gain and phase crossovers marked.</p>
+<div class="ex"><div class="ctl"><label for="bs">System</label><select id="bs"></select></div><div class="eq" id="bl"></div>
+<div class="wg"><figure id="bm"></figure><figure id="bp"></figure></div>
+<div class="ctl"><label>Extra gain = <span id="kv"></span> dB</label><input type="range" id="bk" min="-30" max="40" step="0.5" value="0" aria-label="Extra gain in dB"></div><div class="ro" id="br"></div>
+<p style="font-size:.9rem;color:var(--mut)">Dashed blue line: gain crossover (0 dB). Dashed red line: phase crossover (−180°). Margins apply to loops that are stable and minimum-phase.</p></div></section>
+
+<section id="examples" data-nav="examples"><h2>6. Examples: question and answer</h2>
+<div class="ctl"><button class="chip" id="ta" aria-pressed="false">Hide all answers</button></div>
+
+<article class="qa"><header><span class="tag">Example 1</span><h3>Mass–spring–damper at 5 rad/s</h3></header>
+<div class="q"><span class="lab">Question</span><p>\(G(s)=X/F=\dfrac1{s^2+2s+4}\). Find the steady-state response to \(f(t)=4\sin5t\).</p></div>
+<div class="a"><span class="lab">Answer</span>
+<div class="eq">$$G(j5)=\frac1{4-25+j10}=\frac1{-21+j10},\quad |G|=\frac1{\sqrt{541}}=0.0430,\quad \angle G=-(180^\circ-\tan^{-1}\tfrac{10}{21})=-154.5^\circ$$</div>
+<p>The point \(-21+j10\) is in the second quadrant, so the angle needs the \(180^\circ\) correction.</p>
+<div class="eq">$$x_{ss}(t)=4(0.0430)\sin(5t-154.5^\circ)=0.172\sin(5t-154.5^\circ)$$</div></div></article>
+
+<article class="qa"><header><span class="tag">Example 2</span><h3>Composite Bode plot</h3></header>
+<div class="q"><span class="lab">Question</span><p>For \(K=2\), \(G=\dfrac{s+6}{s(s+1)}\), \(H=\dfrac{10}{s+10}\), sketch the magnitude and phase of \(L\).</p></div>
+<div class="a"><span class="lab">Answer</span>
+<div class="eq">$$L(j\omega)=\frac{12\left(\frac{j\omega}{6}+1\right)}{j\omega\,(j\omega+1)\left(\frac{j\omega}{10}+1\right)}$$</div>
+<p>Breaks at 1, 6, 10 rad/s. Start at \(\omega=0.1\): \(|L|\approx12/\omega=120\) (41.6 dB), phase \(-90^\circ\).</p>
+<div class="tw"><table><tr><th>ω (rad/s)</th><th>Active factor</th><th>Slope (dB/dec)</th></tr><tr><td>0.1 to 1</td><td>\(12/(j\omega)\)</td><td>−20</td></tr><tr><td>1 to 6</td><td>pole at 1</td><td>−40</td></tr><tr><td>6 to 10</td><td>zero at 6</td><td>−20</td></tr><tr><td>above 10</td><td>pole at 10</td><td>−40</td></tr></table></div>
+<p>Exact phase: \(\phi=-90^\circ-\tan^{-1}\omega+\tan^{-1}\frac\omega6-\tan^{-1}\frac\omega{10}\), giving \(-95.3^\circ\) at 0.1, \(-131.2^\circ\) at 1 and \(-177.2^\circ\) at 100.</p>
+<button class="chip" onclick="goTo(2)">Open in the plotter</button></div></article>
+
+<article class="qa"><header><span class="tag">Example 3</span><h3>Phase margin</h3></header>
+<div class="q"><span class="lab">Question</span><p>\(L(s)=G(s)=\dfrac{15800}{(s+5)(s+20)(s+50)}\) with unity feedback. Find \(\Phi_M\).</p></div>
+<div class="a"><span class="lab">Answer</span>
+<p><b>Step 1:</b> \(|G(j\omega)|=1\) at \(\omega_{\Phi_M}=12.1\) rad/s.</p>
+<div class="eq">$$\angle G=-\tan^{-1}\tfrac{\omega}{5}-\tan^{-1}\tfrac{\omega}{20}-\tan^{-1}\tfrac{\omega}{50}=-67.6^\circ-31.3^\circ-13.6^\circ=-112.5^\circ$$
+$$\Phi_M=180^\circ-112.5^\circ=67.5^\circ$$</div>
+<button class="chip" onclick="goTo(4)">Open in the plotter</button></div></article>
+
+<article class="qa"><header><span class="tag">Example 4</span><h3>Gain margin, checked with Routh</h3></header>
+<div class="q"><span class="lab">Question</span><p>Same \(G(s)\). Find \(G_M\) and confirm it with the Routh table.</p></div>
+<div class="a"><span class="lab">Answer</span>
+<p>The phase is \(-180^\circ\) at \(\omega_{G_M}=36.7\) rad/s, where \(|G|=0.164\) (−15.7 dB), so <b>\(G_M=15.7\) dB</b>, a factor of 6.09.</p>
+<p><b>Routh check.</b> With gain \(15800K\): \(s^3+75s^2+1350s+5000+15800K=0\). The \(s^1\) row vanishes when</p>
+<div class="eq">$$75(1350)=5000+15800K\ \Rightarrow\ K=6.09,\qquad 75s^2+101250=0\ \Rightarrow\ s=\pm j36.7$$</div>
+<p>In the plotter, raise the extra gain to +15.7 dB and the phase margin hits zero.</p></div></article>
+</section>
+
+<section id="sheet" data-nav="sheet"><h2>7. Formula sheet</h2>
+<div class="tw"><table><tr><th>Topic</th><th>Formula</th></tr>
+<tr><td>Steady state</td><td>\(y_{ss}=A|G(j\omega)|\sin(\omega t+\angle G(j\omega))\); DC: \(y_{ss}=A\,G(0)\)</td></tr>
+<tr><td>Bode</td><td>\(20\log|G|\) in dB and \(\angle G\) vs \(\log\omega\); dB values and phases of factors add</td></tr>
+<tr><td>Class 1</td><td>\(20\log K_0+20n\log\omega\), slope \(20n\) dB/dec; phase \(n\times90^\circ\)</td></tr>
+<tr><td>Class 2</td><td>\(\omega_b=1/\tau\); slope \(\pm20\) dB/dec; phase \(\pm90^\circ\); \(\pm3\) dB and \(\pm45^\circ\) at \(\omega_b\)</td></tr>
+<tr><td>Class 3</td><td>\(\omega_n\); slope \(\pm40\) dB/dec; phase \(\pm180^\circ\); \(|G(j\omega_n)|=1/(2\zeta)\) for exponent \(-1\)</td></tr>
+<tr><td>Margins</td><td>\(G_M=-20\log|L(j\omega_{G_M})|\); \(\Phi_M=180^\circ+\angle L(j\omega_{\Phi_M})\)</td></tr>
+<tr><td>Lead / lag</td><td>\(D=K\frac{s+z}{s+p}\): lead \(p>z\), lag \(z>p\); extreme phase at \(\sqrt{zp}\); \(|D|\) goes between \(20\log(z/p)\) and 0 dB</td></tr></table></div>
+<h2 style="margin-top:2rem">Common mistakes</h2>
+<ul><li>Forgetting that the steady-state result needs a <u>stable</u> system.</li><li>Taking \(\tan^{-1}\) without checking the quadrant (Example 1).</li><li>Using the wrong sign for slope changes: poles go down, zeros go up.</li><li>Starting the sketch at the wrong low-frequency asymptote. Convert to Bode form first.</li><li>Mixing up the crossovers: gain crossover gives \(\Phi_M\), phase crossover gives \(G_M\).</li><li>Reading margins when the loop is not minimum-phase.</li></ul>
+<details><summary>Quick exam checklist</summary><p>Bode form with gain \(K_0\)? Breaks listed and ordered? Slope change at each break correct? Phase quadrant checked? Margins read at the right crossover? Units (dB or ratio, rad/s) stated?</p></details>
+<footer>Built from the MECE 352 Lecture 9 slides (Dr. Mohamed W. Mehrez, Qatar University). Curves are computed live from each transfer function.</footer>
+</section>
+</main>
+<script>
+const $=(s,e=document)=>e.querySelector(s);
+const tx=e=>{try{if(window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise([e])}catch(_){}};
+const cm=(a,b)=>[a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]];
+const cd=(a,b)=>{const d=b[0]*b[0]+b[1]*b[1];return[(a[0]*b[0]+a[1]*b[1])/d,(a[1]*b[0]-a[0]*b[1])/d]};
+const pv=(p,w)=>{let s=[0,0];for(const c of p){s=cm(s,[0,w]);s[0]+=c}return s};
+let uid=0;
+function fr(o){const W=520,H=o.H||240,l=46,r=10,t=8,b=32,pw=W-l-r,ph=H-t-b,[x0,x1]=o.x,[y0,y1]=o.y,id='c'+uid++,X=x=>l+(x-x0)/(x1-x0)*pw,Y=y=>t+(y1-y)/(y1-y0)*ph;let g='';
+if(o.log){for(let k=Math.ceil(x0);k<=x1;k++)g+=`<line class="gr" x1="${X(k)}" x2="${X(k)}" y1="${t}" y2="${t+ph}"/><text class="tk" x="${X(k)}" y="${H-16}" text-anchor="middle">${+(10**k).toPrecision(2)}</text>`}
+else for(let x=Math.ceil(x0/o.xs-1e-9)*o.xs;x<=x1+1e-9;x+=o.xs)g+=`<line class="gr" x1="${X(x)}" x2="${X(x)}" y1="${t}" y2="${t+ph}"/><text class="tk" x="${X(x)}" y="${H-16}" text-anchor="middle">${+x.toPrecision(3)}</text>`;
+for(let y=Math.ceil(y0/o.ys-1e-9)*o.ys;y<=y1+1e-9;y+=o.ys)g+=`<line class="gr" x1="${l}" x2="${l+pw}" y1="${Y(y)}" y2="${Y(y)}"/><text class="tk" x="${l-5}" y="${Y(y)+4}" text-anchor="end">${+y.toFixed(1)}</text>`;
+return`<svg viewBox="0 0 ${W} ${H}" role="img"><clipPath id="${id}"><rect x="${l}" y="${t}" width="${pw}" height="${ph}"/></clipPath>${g}<g clip-path="url(#${id})">${o.draw(X,Y)}</g><text class="al" x="${l+pw/2}" y="${H-3}" text-anchor="middle">${o.xl}</text><text class="al" x="11" y="${t+ph/2}" transform="rotate(-90 11 ${t+ph/2})" text-anchor="middle">${o.yl}</text></svg>`}
+const pl=(pts,X,Y,c,d)=>`<polyline fill="none" stroke="${c}" stroke-width="2.4" ${d?'stroke-dasharray="5 4"':''} points="${pts.map(p=>X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join(' ')}"/>`;
+/* time-domain widget */
+function td(){const v=+$('#tw').value,w=10**v,g=1/Math.hypot(1,w),ph=-Math.atan(w),T=8*Math.PI/w,u=[],y=[];
+for(let i=0;i<=400;i++){const t=T*i/400;u.push([t,Math.sin(w*t)]);y.push([t,g*Math.sin(w*t+ph)])}
+$('#wv').textContent=w.toFixed(2);
+$('#tf').innerHTML=fr({x:[0,T],xs:+(T/5).toPrecision(1),y:[-1.2,1.2],ys:.5,xl:'Time (s)',yl:'Amplitude',draw:(X,Y)=>pl(u,X,Y,'var(--mut)',1)+pl(y,X,Y,'var(--b1)')})+'<figcaption>Dashed: input sin ωt. Solid: steady-state output.</figcaption>';
+$('#tr').innerHTML=`<span>|G| = ${g.toFixed(3)} (${(20*Math.log10(g)).toFixed(1)} dB)</span><span>∠G = ${(ph*180/Math.PI).toFixed(1)}°</span><span>y<sub>ss</sub> = ${g.toFixed(3)} sin(ωt ${ph<0?'−':'+'} ${Math.abs(ph*180/Math.PI).toFixed(1)}°)</span>`}
+$('#tw').oninput=td;td();
+/* Bode plotter */
+const SYS=[
+{n:'1 / (s+1)',t:String.raw`L(s)=\frac{1}{s+1}`,b:[1],a:[1,1],w:[-2,2]},
+{n:'1 / (0.1s+1)',t:String.raw`L(s)=\frac{1}{0.1s+1}`,b:[1],a:[.1,1],w:[-1,3]},
+{n:'Composite: 20(s+6) / [s(s+1)(s+10)]',t:String.raw`L(s)=\frac{20(s+6)}{s(s+1)(s+10)}`,b:[20,120],a:[1,11,10,0],w:[-1,2]},
+{n:'Second order: 100(s+1) / [s(s²+4s+100)]',t:String.raw`L(s)=\frac{100(s+1)}{s(s^2+4s+100)}`,b:[100,100],a:[1,4,100,0],w:[-1,2]},
+{n:'Margins: 15800 / [(s+5)(s+20)(s+50)]',t:String.raw`L(s)=\frac{15800}{(s+5)(s+20)(s+50)}`,b:[15800],a:[1,75,1350,5000],w:[-1,3]},
+{n:'Second-order pole, ζ = 0.2',t:String.raw`G(s)=\frac{100}{s^2+4s+100}`,b:[100],a:[1,4,100],w:[-1,2]},
+{n:'Lead: (s+6) / (s+12)',t:String.raw`D(s)=\frac{s+6}{s+12}`,b:[1,6],a:[1,12],w:[-1,3]},
+{n:'Lag: (s+0.8) / (s+0.08)',t:String.raw`D(s)=\frac{s+0.8}{s+0.08}`,b:[1,.8],a:[1,.08],w:[-3,2]}];
+$('#bs').innerHTML=SYS.map((s,i)=>`<option value="${i}">${i+1}. ${s.n}</option>`).join('');
+function resp(s,K){const N=500,ws=[],m=[],p=[];let pr=null;for(let i=0;i<=N;i++){const lw=s.w[0]+(s.w[1]-s.w[0])*i/N,w=10**lw,H=cd(pv(s.b,w),pv(s.a,w));let ph=Math.atan2(H[1],H[0])*180/Math.PI;if(pr!==null)ph+=360*Math.round((pr-ph)/360);pr=ph;ws.push(lw);m.push(20*Math.log10(K*Math.hypot(H[0],H[1])));p.push(ph)}return{ws,m,p}}
+function cross(ws,f,off){for(let i=0;i<ws.length-1;i++){const a=f[i]-off,b=f[i+1]-off;if(a===0||a*b<0){const t=a/(a-b);return{lw:ws[i]+t*(ws[i+1]-ws[i]),v:f[i]+t*(f[i+1]-f[i])}}}return null}
+function bd(){const s=SYS[$('#bs').value],kd=+$('#bk').value,K=10**(kd/20),r=resp(s,K);$('#kv').textContent=kd.toFixed(1);
+const gc=cross(r.ws,r.m,0),pc=cross(r.ws,r.p,-180),pm=gc?180+gc.v:null,gm=pc?-pc.v:null;
+const rng=(a,st)=>[Math.floor(Math.min(...a)/st)*st,Math.ceil(Math.max(...a)/st)*st],mr=rng(r.m.concat(0),20),pr=rng(r.p.concat(-180<Math.min(...r.p)+60?-180:0),45);
+const v=(lw,c)=>`<line x1="${lw[0]}" x2="${lw[0]}" y1="0" y2="999" stroke="${c}" stroke-width="1.6" stroke-dasharray="5 4"/>`;
+const vl=(X,o,c)=>o?`<line x1="${X(o.lw)}" x2="${X(o.lw)}" y1="0" y2="999" stroke="${c}" stroke-width="1.6" stroke-dasharray="5 4"/>`:'';
+$('#bm').innerHTML=fr({log:1,x:s.w,y:mr,ys:20,xl:'Frequency ω (rad/s)',yl:'Magnitude (dB)',draw:(X,Y)=>`<line class="ax" x1="0" x2="999" y1="${Y(0)}" y2="${Y(0)}"/>`+vl(X,gc,'var(--b1)')+vl(X,pc,'var(--bad)')+pl(r.m.map((m,i)=>[r.ws[i],m]),X,Y,'var(--b1)')});
+$('#bp').innerHTML=fr({log:1,x:s.w,y:pr,ys:pr[1]-pr[0]>270?90:45,xl:'Frequency ω (rad/s)',yl:'Phase (deg)',draw:(X,Y)=>`<line class="ax" x1="0" x2="999" y1="${Y(-180)}" y2="${Y(-180)}"/>`+vl(X,gc,'var(--b1)')+vl(X,pc,'var(--bad)')+pl(r.p.map((m,i)=>[r.ws[i],m]),X,Y,'var(--b2)')});
+const ok=(pm===null||pm>0)&&(gm===null||gm>0)&&(gc||pc);
+$('#br').innerHTML=(gc||pc?`<span class="st ${ok?'':'bad'}">${ok?'Stable (by margins)':'Unstable (by margins)'}</span>`:'<span class="st">No crossover: margins not defined</span>')+`<span>Φ<sub>M</sub> = ${pm===null?'n/a':pm.toFixed(1)+'°'}${gc?' at '+(10**gc.lw).toFixed(1)+' rad/s':''}</span><span>G<sub>M</sub> = ${gm===null?'∞ (no phase crossover)':gm.toFixed(1)+' dB at '+(10**pc.lw).toFixed(1)+' rad/s'}</span>`;
+$('#bl').innerHTML=`$$${s.t}$$`;tx($('#bl'))}
+$('#bs').onchange=()=>{$('#bk').value=0;bd()};$('#bk').oninput=bd;
+function goTo(i){$('#bs').value=i;$('#bk').value=0;bd();$('#plot').scrollIntoView()}
+bd();$('#bs').value=4;bd();
+/* theme, nav, answers */
+$('#th').onclick=()=>{const d=document.documentElement,dark=d.dataset.theme?d.dataset.theme=='dark':matchMedia('(prefers-color-scheme:dark)').matches;d.dataset.theme=dark?'light':'dark'};
+const L=[...document.querySelectorAll('nav a')],io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)L.forEach(a=>a.classList.toggle('on',a.getAttribute('href')=='#'+e.target.dataset.nav))}),{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('section[data-nav]').forEach(s=>io.observe(s));
+$('#ta').onclick=()=>{const h=document.body.classList.toggle('noans');$('#ta').textContent=h?'Show all answers':'Hide all answers';$('#ta').setAttribute('aria-pressed',h)};
+</script>
+<script data-goatcounter="https://control.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+</body></html>
