@@ -1,0 +1,368 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Root Locus Study Guide · MECE 352 Lecture 8</title>
+<meta name="claude:search" content="Interactive study guide for the root locus method in control systems (MECE 352 Lecture 8). Drag the gain K to watch closed-loop poles move on live root locus plots and step responses. Typeset formulas, all eight rules, P/PD/lead/lag examples, a gallery of twelve loci, MATLAB and a formula sheet.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:wght@600;800&display=swap" rel="stylesheet">
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['$$','$$']]},svg:{fontCache:'global'}};</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js" async></script>
+<style>
+:root{--bg:#f6f9f7;--card:#fff;--ink:#14262e;--mut:#556a70;--line:#d5e0dc;--ac:#0e7a6a;--ac2:#c77b00;--bad:#c4372c;--b0:#0e7a6a;--b1:#2a5db0;--b2:#a23f9b;--b3:#c77b00;--grid:#e3ebe8;--soft:#e6f3ef;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1a1e;--card:#162429;--ink:#e3eeea;--mut:#98b0b0;--line:#2a3d42;--ac:#4fd1b8;--ac2:#f0b04a;--bad:#ff7b6b;--b0:#4fd1b8;--b1:#7aa8ff;--b2:#e08ad8;--b3:#f0b04a;--grid:#22343a;--soft:#1b3a38}}
+:root[data-theme=dark]{--bg:#0f1a1e;--card:#162429;--ink:#e3eeea;--mut:#98b0b0;--line:#2a3d42;--ac:#4fd1b8;--ac2:#f0b04a;--bad:#ff7b6b;--b0:#4fd1b8;--b1:#7aa8ff;--b2:#e08ad8;--b3:#f0b04a;--grid:#22343a;--soft:#1b3a38}
+html{scroll-behavior:smooth;scroll-padding-top:calc(60px + env(safe-area-inset-top,0px))}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Atkinson Hyperlegible",system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque","Atkinson Hyperlegible",system-ui,sans-serif;line-height:1.15;margin:0 0 .5em}
+h1{font-size:clamp(2.2rem,6vw,3.8rem);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(1.6rem,3.5vw,2.1rem);font-weight:800;margin-top:0}
+h3{font-size:1.2rem;font-weight:600;margin-top:1.4em}
+a{color:var(--ac)}
+nav{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+nav div{display:flex;gap:.25rem;overflow-x:auto;padding:.5rem 1rem;max-width:1000px;margin:auto;align-items:center}
+nav a{white-space:nowrap;text-decoration:none;color:var(--mut);padding:.3rem .7rem;border-radius:99px;font-size:.92rem}
+nav a:hover,nav a.on{background:var(--soft);color:var(--ink)}
+main{max-width:1000px;margin:auto;padding:0 1rem 4rem}
+section{padding:3rem 0 1rem;border-bottom:1px solid var(--line)}
+.hero{padding-top:2.5rem}
+.lead{font-size:1.2rem;max-width:42rem;color:var(--mut)}
+p,li{max-width:46rem}
+.eq{background:var(--soft);border-left:4px solid var(--ac);padding:.5rem 1rem;border-radius:0 10px 10px 0;margin:1rem 0;overflow-x:auto;max-width:46rem}
+.eq mjx-container[display=true]{margin:.5em 0!important;text-align:left!important}
+.eq code{font-size:.9rem}
+.tip{border:2px dashed var(--ac2);border-radius:12px;padding:.7rem 1rem;margin:1rem 0;max-width:46rem}
+.tip b{color:var(--ac2)}
+.tw{overflow-x:auto;margin:1rem 0}
+table{border-collapse:collapse;width:100%;font-size:.95rem;background:var(--card);border:1px solid var(--line)}
+th,td{border-bottom:1px solid var(--line);padding:.5rem .7rem;text-align:left;vertical-align:top}
+th{background:var(--soft)}
+.rules{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:.8rem;counter-reset:r}
+.rules li{counter-increment:r;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.9rem 1rem .9rem 3.2rem;position:relative;max-width:none}
+.rules li:before{content:counter(r);position:absolute;left:.8rem;top:.8rem;width:1.7rem;height:1.7rem;border-radius:50%;background:var(--ac);color:var(--bg);display:grid;place-items:center;font-weight:700}
+.rules b{display:block;font-family:"Bricolage Grotesque",sans-serif}
+.ex{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1.2rem;margin:1.2rem 0}
+.wg{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:.8rem}
+figure{margin:0}
+figcaption{font-size:.85rem;color:var(--mut)}
+svg{width:100%;height:auto;display:block}
+.pl svg,.wg svg{background:var(--bg);border:1px solid var(--line);border-radius:10px}
+mjx-container svg{background:none;border:0;display:inline-block;width:auto}
+.gr{stroke:var(--grid);stroke-width:1}.ax{stroke:var(--mut);stroke-width:1.3}.tk,.al{fill:var(--mut);font:11px system-ui,sans-serif}
+.sp{stroke:var(--mut);stroke-width:1.2;fill:none;stroke-dasharray:4 3}
+.ctl{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center;margin:.9rem 0 .4rem}
+.ctl label{font-weight:700;min-width:8.5rem}
+.ctl input,.ctl select{flex:1 1 200px;accent-color:var(--ac);height:28px}
+.ctl select{height:auto;padding:.4rem;font:inherit;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px}
+.chip{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:.25rem .8rem;font:inherit;font-size:.9rem;cursor:pointer}
+.chip:hover{border-color:var(--ac)}
+.chip:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,nav a:focus-visible{outline:3px solid var(--ac2);outline-offset:2px}
+.ro{display:flex;flex-wrap:wrap;gap:.5rem 1.2rem;font-size:.95rem;align-items:center}
+.st{padding:.15rem .7rem;border-radius:99px;font-weight:700;font-size:.88rem;background:var(--soft);color:var(--ac)}
+.st.bad{background:color-mix(in srgb,var(--bad) 18%,transparent);color:var(--bad)}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.6rem 1rem;margin:.8rem 0;max-width:46rem}
+summary{cursor:pointer;font-weight:700}
+sub{font-size:.7em;line-height:0;vertical-align:baseline;position:relative;top:.3em}code{font-family:ui-monospace,Menlo,monospace;background:var(--soft);padding:.05rem .35rem;border-radius:5px;font-size:.92em}
+.mini{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:.8rem;margin:1rem 0}
+.mini div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.5rem .8rem;overflow-x:auto}
+.mini svg{background:var(--bg);border:1px solid var(--line);border-radius:8px}
+.mini p{margin:.2rem 0;font-size:.9rem;color:var(--mut)}
+#th{float:right;margin-top:-.2rem}
+.steps{display:grid;gap:.8rem;margin:1rem 0;max-width:46rem}
+.step{display:grid;grid-template-columns:2rem minmax(0,1fr);gap:.9rem;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1rem}
+.step>div{min-width:0}
+.step .sn{width:2rem;height:2rem;border-radius:50%;background:var(--ac);color:var(--bg);display:grid;place-items:center;font-weight:700}
+.step h4{font:600 1.05rem/1.25 "Bricolage Grotesque","Atkinson Hyperlegible",sans-serif;margin:.1rem 0 .4rem}
+.step p{margin:.3rem 0}
+.step .eq{margin:.6rem 0}
+.step .note{color:var(--mut);font-size:.95rem}
+.step.res{border-color:var(--ac)}
+.kpi{list-style:none;padding:0;margin:.6rem 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:.5rem}
+.kpi li{background:var(--soft);border-radius:10px;padding:.5rem .7rem;font-size:.85rem;color:var(--mut);max-width:none}
+.kpi b{display:block;font:800 1.4rem/1.2 "Bricolage Grotesque",sans-serif;color:var(--ink)}
+footer{padding:2rem 0;color:var(--mut);font-size:.9rem;max-width:46rem}
+</style></head><body>
+<nav><div>
+<a href="#top">Try it</a><a href="#idea">The idea</a><a href="#poles">Poles &amp; response</a><a href="#conds">Conditions</a><a href="#rules">8 rules</a><a href="#examples">Examples</a><a href="#design">Controllers</a><a href="#sketch">Sketch it</a><a href="#matlab">MATLAB</a><a href="#sheet">Formulas</a><a href="#oops">Mistakes</a>
+<button class="chip" id="th" aria-label="Toggle dark mode">◐ Theme</button></div></nav>
+<main>
+<section class="hero" id="top">
+<h1>Drag the gain.<br>Watch the poles move.</h1>
+<p class="lead">A study guide for MECE 352 Lecture 8: the root locus method. Every plot below is live. Move the slider, tap a gain chip, and see the closed-loop poles and the step response change together. The lecture outline is covered in full: pole locations, the eight rules, MATLAB, and P, PD, lead and lag design.</p>
+<div id="ex1" class="ex"><h3 style="margin-top:0">Motivation example: \(G(s)=\dfrac{1}{s(s+4)}\) with gain K</h3>
+<p>Block diagram: \(R(s)\to\) (summing, negative feedback) \(\to E(s)\to K\,G(s)\to Y(s)\). Closed loop:</p>
+<div class="eq">$$\frac{Y(s)}{R(s)}=\frac{KG(s)}{1+KG(s)}=\frac{K}{s^2+4s+K},\qquad s^2+4s+K=0\;\Rightarrow\; s_{1,2}=-2\pm\sqrt{4-K}$$</div>
+<p>Open-loop poles of \(KG(s)=\dfrac{K}{s(s+4)}\): \(s=0,\ s=-4\). Up to \(K=4\) the poles are real. Past \(K=4\) they split vertically and the response rings, but the real part stays at \(-2\), so \(T_s\approx 4/2=2\) s for every underdamped response.</p>
+<div class="tw"><table><tr><th>K</th><th>\(s_1\)</th><th>\(s_2\)</th><th>Response</th></tr>
+<tr><td>0</td><td>\(0\)</td><td>\(-4\)</td><td>Starting (open-loop) poles</td></tr>
+<tr><td>1</td><td>\(-0.27\)</td><td>\(-3.73\)</td><td>Overdamped</td></tr>
+<tr><td>4</td><td>\(-2\)</td><td>\(-2\)</td><td>Critically damped</td></tr>
+<tr><td>6</td><td>\(-2+j\sqrt2\)</td><td>\(-2-j\sqrt2\)</td><td>Underdamped</td></tr>
+<tr><td>8</td><td>\(-2+j2\)</td><td>\(-2-j2\)</td><td>Underdamped</td></tr>
+<tr><td>20</td><td>\(-2+j4\)</td><td>\(-2-j4\)</td><td>Increasingly underdamped</td></tr></table></div>
+<div class="wgt"></div></div>
+</section>
+
+<section id="idea"><h2>1. What is the root locus?</h2>
+<p>A graphical method for studying the <b>closed-loop poles</b> of a linear system as the feedback gain K changes (0 to ∞). It tells you the closed-loop properties as the gain changes, without re-solving the characteristic equation each time, and it can be used to design a feedback controller.</p>
+<div class="eq">$$\frac{C(s)}{R(s)}=\frac{KG(s)}{1+KG(s)H(s)},\qquad 1+KG(s)H(s)=0\iff 1+KL(s)=0,\quad L=GH=\frac{b(s)}{a(s)}$$
+$$1+K\frac{b(s)}{a(s)}=0\;\Longrightarrow\; a(s)+K\,b(s)=0$$</div>
+<ul><li><b>K = 0:</b> \(a(s)=0\), so the closed-loop poles are the open-loop poles (roots of \(a\)).</li><li><b>K → ∞:</b> \(a(s)/K+b(s)=0\) gives \(b(s)=0\), so branches end at the open-loop zeros. The remaining \(n-m\) branches go to infinity.</li><li><b>Symbols:</b> × open-loop pole, ○ open-loop zero, coloured curve = branch, filled dot = closed-loop pole at the current K.</li></ul>
+<p>Example: \(L(s)=G(s)=\dfrac{1}{(s+1)(s-2)}\) gives \(b=1,\ a=(s+1)(s-2)\). The loop \(K\cdot\frac{1}{(s+1)(s-2)}\) is Example 2 below.</p>
+<details><summary>Check yourself: open-loop vs closed-loop poles?</summary><p>Open-loop poles (×) are where branches <i>start</i>. Closed-loop poles are the moving roots; they equal the open-loop poles only at K = 0.</p></details>
+</section>
+
+<section id="poles"><h2>2. Pole location tells you the response</h2>
+<p>The impulse response of a pole at \(s=a\) is \(f(t)=e^{at}\). Real part decides growth or decay, imaginary part decides oscillation.</p>
+<div class="tw"><table><tr><th>Pole location</th><th>Impulse response</th><th>Stability</th></tr>
+<tr><td>Real, \(\sigma\lt0\) (LHP)</td><td>Decaying exponential, faster when farther left</td><td>Stable</td></tr>
+<tr><td>Real, \(\sigma=0\)</td><td>Constant (flat line)</td><td>Marginal</td></tr>
+<tr><td>Real, \(\sigma\gt0\) (RHP)</td><td>Growing exponential</td><td>Unstable</td></tr>
+<tr><td>Complex \(\sigma\pm j\omega\), \(\sigma\lt0\)</td><td>Decaying oscillation; farther left decays faster, higher \(\omega\) oscillates faster</td><td>Stable</td></tr>
+<tr><td>On the \(j\omega\) axis</td><td>Sustained oscillation (ideal)</td><td>Marginal</td></tr>
+<tr><td>Complex \(\sigma\pm j\omega\), \(\sigma\gt0\)</td><td>Growing oscillation</td><td>Unstable</td></tr></table></div>
+<div class="tip"><b>Rule of thumb:</b> left half-plane (LHP) = decaying = stable, right half-plane (RHP) = growing = unstable. All closed-loop poles must be strictly in the LHP.</div>
+<div class="eq">$$s^2+2\zeta\omega_n s+\omega_n^2=0\;\Rightarrow\; s=-\zeta\omega_n\pm j\omega_n\sqrt{1-\zeta^2}$$
+$$\sigma=-\zeta\omega_n,\quad \omega_d=\omega_n\sqrt{1-\zeta^2},\quad \zeta=\frac{-\sigma}{\sqrt{\sigma^2+\omega_d^2}}=\cos\phi$$
+$$M_p=100\,e^{-\zeta\pi/\sqrt{1-\zeta^2}}\ \%,\qquad T_s(2\%)\approx\frac{4}{\zeta\omega_n}=\frac{4}{|\sigma|},\qquad T_p=\frac{\pi}{\omega_d}$$</div>
+<h3>Regions of the s-plane that meet a specification (shaded)</h3>
+<div class="mini" id="regions"></div>
+<p>\(\phi\) is measured from the negative real axis, so \(\zeta=\cos\phi\). In the motivation example, every underdamped response has real part \(-2\), so the settling time is the same for all of them.</p>
+<div class="ex"><h3 style="margin-top:0">Pole explorer</h3><p>Slide a complex pole pair around and see \(\zeta\), overshoot, settling time and the response of \(T=\omega_n^2/(s^2-2\sigma s+\omega_n^2)\).</p>
+<div id="pe"></div></div>
+</section>
+
+<section id="conds"><h2>3. Vectors, angle and magnitude conditions</h2>
+<h3>Complex numbers as vectors</h3>
+<p>Any \(s=\sigma+j\omega\) is a vector with magnitude and angle \(M\angle\theta\). Substituting it into \(F(s)=s+a\) gives another vector:</p>
+<div class="eq">$$F(s)=(\sigma+a)+j\omega,\qquad |F(s)|=\sqrt{(\sigma+a)^2+\omega^2},\qquad \angle F(s)=\tan^{-1}\frac{\omega}{\sigma+a}$$
+$$F(s)=\frac{\prod_{i=1}^{m}(s+z_i)}{\prod_{j=1}^{n}(s+p_j)},\quad M=\frac{\prod\text{zero lengths}}{\prod\text{pole lengths}},\quad \theta=\sum_{i=1}^{m}\angle(s+z_i)-\sum_{j=1}^{n}\angle(s+p_j)$$</div>
+<p>Each length is the magnitude of the vector drawn from the zero at \(-z_i\) (or pole at \(-p_j\)) to the point \(s\). Angles are measured from the positive extension of the real axis.</p>
+<h3>The two root-locus conditions</h3>
+<div class="eq">$$1+KG(s)H(s)=0\iff KG(s)H(s)=-1$$
+$$\textbf{Angle: }\ \angle KG(s)H(s)=\pm180^\circ(2k+1),\ k=0,1,2,\dots\qquad \textbf{Magnitude: }\ |KG(s)H(s)|=1$$</div>
+<p>Angle first: it says <i>whether</i> a point is on the locus and needs no K. Then magnitude gives the gain that puts a pole there.</p>
+<h3>Checking a test point</h3>
+<p>For \(G(s)H(s)=\dfrac{K(s+z_1)}{(s+p_1)(s+p_2)(s+p_3)(s+p_4)}\), let \(B_1\) and \(\phi_1\) be the length and angle of the zero vector, and \(A_j,\theta_j\) those of the pole vectors:</p>
+<div class="eq">$$\angle GH=\phi_1-\theta_1-\theta_2-\theta_3-\theta_4=\pm180^\circ(2k+1),\qquad |GH|=\frac{KB_1}{A_1A_2A_3A_4}=1$$</div>
+<h3>Worked example: \(F(s)=\dfrac{s+1}{s(s+2)}\) at \(s=-3+j4\)</h3>
+<div class="tw"><table><tr><th>Vector from</th><th>Value</th><th>Length</th><th>Angle</th></tr><tr><td>Zero at \(-1\)</td><td>\(-2+j4\)</td><td>\(\sqrt{20}\)</td><td>\(116.6^\circ\)</td></tr><tr><td>Pole at \(0\)</td><td>\(-3+j4\)</td><td>\(5\)</td><td>\(126.9^\circ\)</td></tr><tr><td>Pole at \(-2\)</td><td>\(-1+j4\)</td><td>\(\sqrt{17}\)</td><td>\(104.0^\circ\)</td></tr></table></div>
+<div class="eq">$$M\angle\theta=\frac{\sqrt{20}}{5\sqrt{17}}\angle(116.6^\circ-126.9^\circ-104.0^\circ)=0.217\angle-114.3^\circ$$</div>
+<p>\(-114.3^\circ\) is not an odd multiple of \(180^\circ\), so this point is <b>not</b> on the locus of \(F\), whatever the magnitude.</p>
+</section>
+
+<section id="rules"><h2>4. The eight rules</h2>
+<ol class="rules">
+<li><b>Number of branches</b>As many branches as open-loop poles or zeros, whichever is higher (normally the \(n\) poles, counting repeats).</li>
+<li><b>Start and end</b>As K goes 0 to ∞ roots move from the poles to the zeros of \(L(s)\). \(n-m\) branches end at ∞.</li>
+<li><b>Symmetry</b>Complex roots occur in conjugate pairs, so the locus mirrors about the real axis.</li>
+<li><b>No self-crossing</b>A branch never crosses its own path. Two different branches may meet at a break-away point.</li>
+<li><b>Real-axis segments</b>A real point is on the locus if an odd number of real poles and zeros lie to its right.</li>
+<li><b>Asymptotes</b>For large K, \(n-m\) branches approach lines from \(s=\alpha\) at angles \(\phi\).</li>
+<li><b>Imaginary-axis crossing</b>Where Routh–Hurwitz shows a change from LHP to RHP roots.</li>
+<li><b>Break-away / break-in</b>Multiple real roots where \(b\,a'-a\,b'=0\) (point must be on the locus).</li></ol>
+<div class="eq">$$\textbf{Rule 6: }\ \alpha=\frac{\sum\mathrm{Re}(\text{poles})-\sum\mathrm{Re}(\text{zeros})}{n-m},\qquad \phi=\frac{180^\circ+360^\circ(l-1)}{n-m},\ \ l=1,2,\dots,n-m$$
+$$\textbf{Rule 8: }\ b(s)\frac{da(s)}{ds}-a(s)\frac{db(s)}{ds}=0$$</div>
+<h3>Rule 2 in pictures (arrows run pole → zero as K grows)</h3>
+<div class="mini" id="r2"></div>
+<h3>Rules 3 and 4</h3>
+<p><b>Rule 3:</b> poles \(-1\) and \(-3\) with a zero between them is real; two real poles that break away leave the axis as a conjugate pair, and a pole pair circling a zero (as in Example 5) is symmetric about the real axis. <b>Rule 4:</b> a path that loops back and crosses itself is impossible; two <i>different</i> branches meeting at a break-away point is fine.</p>
+<h3>Rule 5: where the phase comes from</h3>
+<p>The locus is the set of points where \(\sum\angle(s+z_i)-\sum\angle(s+p_j)=\pm180^\circ(2k+1)\). On the real axis the angles from a complex pole pair cancel (\(\theta_1\) cancels \(\theta_2\)), real poles and zeros to the <u>left</u> of the test point contribute \(0^\circ\), and each one to the <u>right</u> contributes \(180^\circ\). So odd count to the right means on the locus.</p>
+<div class="tip"><b>Wording note:</b> one lecture slide says “to the left of an odd number”. The derivation (and every plot) uses <u>to the right</u>. Use the right.</div>
+<p>Rule 5 examples:</p>
+<div class="mini" id="r5"></div>
+<p>The last case, \(L(s)=\dfrac{(s+4)^2}{(s+1)^2}\), has <b>no</b> real-axis portion: every real point has an even number (0, 2 or 4) of poles and zeros to its right. Try it in Example 6.</p>
+<h3>Rule 6 example</h3>
+<p>Zero \(-10\); poles \(0,\,-4\pm j4\): \(\ \alpha=\dfrac{(0-4-4)-(-10)}{2}=1\), \(\ \phi=\dfrac{180^\circ+360^\circ(l-1)}{2}\Rightarrow 90^\circ,\ 270^\circ\).</p>
+<h3>Rules 7 and 8 example</h3>
+<p>\(L(s)=\dfrac{1}{s(s+1)}\): \(b=1,\ b'=0,\ a=s^2+s,\ a'=2s+1\), so \(2s_0+1=0\Rightarrow s_0=-\tfrac12\) (break-away; the poles then leave the axis vertically). With P control on a double integrator \(L=1/s^2\), the two branches start at \(0\), run along the \(j\omega\) axis for all \(k_p\) (Rule 7), asymptotes at \(\pm90^\circ\) from \(0\) (Rule 6), break-away at \(s=0\) (Rule 8), and there is no real-axis part (Rule 5).</p>
+<div class="tip"><b>Real-axis trick:</b> mark every real pole and zero, test one point in each gap, count what is to its <u>right</u>. Odd = locus, even = no locus.</div>
+<details><summary>Check yourself: \(L(s)=1/[s(s+4)]\). Is \(s=-1\) on the locus? And \(s=-5\)?</summary><p>\(s=-1\): one real pole (at 0) to its right, odd, so yes. \(s=-5\): two poles to its right, even, so no.</p></details>
+</section>
+
+<section id="examples"><h2>5. Worked examples you can play with</h2>
+<p>Each example has a root locus (left) and a step response at the gain you choose (right). A different K means different poles and a different response, so always say which K you are looking at.</p>
+<div id="exs"></div>
+</section>
+
+<section id="design"><h2>6. Controllers and a full design</h2>
+<div class="tw"><table><tr><th>Controller</th><th>Effect on poles/zeros</th><th>Typical purpose</th></tr>
+<tr><td>P: \(k_p\)</td><td>None, only the gain</td><td>Slide along the existing locus</td></tr>
+<tr><td>PD: \(k_p+k_Ds\)</td><td>Adds a zero</td><td>Pulls the locus into the LHP, better damping</td></tr>
+<tr><td>Lead: \(K\frac{s+z}{s+p}\), \(p\gt z\gt0\)</td><td>Zero closer to the origin; approximates PD</td><td>For a fixed error coefficient, moves the locus left, improves damping</td></tr>
+<tr><td>Lag: \(K\frac{s+z}{s+p}\), \(z\gt p\gt0\)</td><td>Pole closer to the origin; approximates PI</td><td>For a fixed speed of response, moves the locus right; improves steady-state error via low-frequency gain; typically degrades stability</td></tr></table></div>
+<p>These are trends, not guarantees. Always inspect the actual compensated locus.</p>
+<h3>P vs PD on a double integrator, \(G=1/s^2\)</h3>
+<p>PD: \(1+[k_p+k_Ds]\dfrac{1}{s^2}=0\). Define \(K=k_D\) and pick \(k_p/k_D=1\): \(L(s)=\dfrac{s+1}{s^2}\). The added zero pulls the locus into the left half-plane, a point of general importance when designing a compensator.</p>
+<div id="pd"></div>
+<h3>Lead compensation: \(G=\dfrac{1}{(s+1)(s+4)}\)</h3>
+<p>With \(D=K\) the asymptote centroid is \(\alpha=-2.5\). With \(D(s)=K\dfrac{s+6}{s+12}\) it moves to \(\alpha=-5.5\) and the locus bends left.</p>
+<div id="lead"></div>
+<h3>Lag compensation: same plant</h3>
+<p>With \(D(s)=K\dfrac{s+0.8}{s+0.08}\) the centroid is \(\alpha=-2.14\): the locus shifts slightly right, trading stability for steady-state accuracy.</p>
+<div id="lag"></div>
+<h3>Design target: \(\zeta=0.5,\ \omega_n=5\) for \(G(s)=\dfrac{1}{s(s+2)}\)</h3>
+<p>Goal: place the closed-loop poles where the response has \(\zeta=0.5\) and \(\omega_n=5\). First test a proportional controller \(G_c=K\), then a lead \(G_c=K\frac{s+2}{s+p}\).</p>
+<div class="steps">
+<div class="step"><span class="sn">1</span><div><h4>Find the desired poles</h4><p>Put \(\zeta\) and \(\omega_n\) into the standard second-order polynomial and solve.</p>
+<div class="eq">$$s^2+5s+25=0\;\Rightarrow\; s_d=-2.5\pm j4.33$$</div><p class="note">Design point: \(s_d=-2.5+j4.33\).</p></div></div>
+<div class="step"><span class="sn">2</span><div><h4>Test P control with the angle condition</h4><p>The poles of \(L\) are \(0\) and \(-2\). Add the angles of the two vectors drawn to \(s_d\):</p>
+<div class="eq">$$\theta_1=120^\circ,\quad \theta_2=96.6^\circ$$
+$$\angle L(s_d)=-216.6^\circ\ne\pm180^\circ$$</div><p class="note">\(s_d\) is not on the locus (the locus is the line \(\sigma=-1\)), so P control cannot reach it. The angle condition does not need K.</p></div></div>
+<div class="step"><span class="sn">3</span><div><h4>Add a lead that cancels the pole at −2</h4><p>The lead zero sits on the plant pole, which leaves a simpler loop with poles at \(0\) and \(-p\).</p>
+<div class="eq">$$KL=\frac{K}{s(s+p)}$$</div></div></div>
+<div class="step"><span class="sn">4</span><div><h4>Choose p from the angle condition</h4><p>The angle from the origin to \(s_d\) is \(120^\circ\), so the pole at \(-p\) must contribute \(60^\circ\).</p>
+<div class="eq">$$\tan60^\circ=\frac{4.33}{p-2.5}\;\Rightarrow\; p=5$$</div></div></div>
+<div class="step"><span class="sn">5</span><div><h4>Choose K from the magnitude condition</h4><p>Multiply the lengths of the vectors from the poles to \(s_d\).</p>
+<div class="eq">$$K=|s_d|\,|s_d+5|=5\cdot5=25$$</div></div></div>
+<div class="step res"><span class="sn">✓</span><div><h4>Result</h4>
+<div class="eq">$$G_c(s)=25\,\frac{s+2}{s+5}$$</div>
+<p>The closed loop is \(s^2+5s+25=0\), so the poles land on \(s_d\).</p>
+<ul class="kpi"><li><b>0.5</b>\(\zeta\)</li><li><b>5</b>\(\omega_n\) (rad/s)</li><li><b>16.3%</b>\(M_p\)</li><li><b>1.6 s</b>\(T_s\) (2%)</li></ul></div></div>
+</div>
+<p>Plot A is P control (locus on \(\sigma=-1\), gold diamond target out of reach). Plot B is the lead compensator: the locus passes through the target at \(K=25\).</p>
+<div id="ds"></div>
+</section>
+
+<section id="sketch"><h2>7. How to sketch a root locus</h2>
+<ol><li>Write \(1+KL(s)=0\) and identify \(b(s)/a(s)\).</li><li>Factor and mark every pole (×) and zero (○).</li><li>Count branches (= poles). Note \(n-m\) go to infinity.</li><li>Mark starts (poles) and ends (zeros or ∞).</li><li>Use symmetry about the real axis.</li><li>Find real-axis segments (odd to the right).</li><li>If \(n\gt m\), compute asymptote centroid and angles.</li><li>Solve \(b\,a'-a\,b'=0\) for break points and check each is valid.</li><li>Use Routh for the stable K range and the \(j\omega\) crossing.</li><li>Draw branches with arrows showing K increasing.</li><li>State LHP or RHP, then judge damping and speed.</li></ol>
+<p>Not every step is needed every time. If a rule does not apply (e.g. no asymptotes when \(n=m\)), say so and move on.</p>
+<h3>Full sketch A: \(L(s)=\dfrac{s+10}{s(s^2+8s+32)}\)</h3>
+<p>Zero \(-10\); poles \(0,\,-4\pm j4\). Rule 1: 3 branches. Rule 2: one ends at \(-10\), two go to ∞. Rule 3: the branches from \(-4\pm j4\) are a conjugate pair. Rule 4: no self-crossing. Rule 5: \(-10\le s\le0\) (one real pole to its right). Rule 6: \(\alpha=1\), \(\phi=90^\circ,270^\circ\). Live as Example 3.</p>
+<h3>Full sketch B: \(L(s)=\dfrac{1}{s(s^2+6s+25)}\)</h3>
+<p>No zeros (\(m=0\)), \(n=3\) poles \(0,\,-3\pm j4\).</p>
+<ul><li><b>Rule 1:</b> 3 branches starting at the poles.</li><li><b>Rule 5:</b> real axis to the left of \(0\).</li><li><b>Rule 6:</b> \(\alpha=\dfrac{(0-3-3)-0}{3}=-2\), \(\phi=\dfrac{180^\circ+360^\circ(l-1)}{3}=60^\circ,180^\circ,300^\circ\).</li><li><b>Rule 7 (Routh):</b> \(s^3+6s^2+25s+K=0\).</li></ul>
+<div class="tw"><table><tr><td>\(s^3\)</td><td>\(1\)</td><td>\(25\)</td></tr><tr><td>\(s^2\)</td><td>\(6\)</td><td>\(K\)</td></tr><tr><td>\(s^1\)</td><td>\(\dfrac{150-K}{6}\)</td><td>\(0\)</td></tr><tr><td>\(s^0\)</td><td>\(K\)</td><td></td></tr></table></div>
+<p>Stable for \(0\lt K\lt150\). At \(K=150\), \(s=j\omega\): \((K-6\omega^2)+j(25\omega-\omega^3)=0\Rightarrow\omega=\pm5,\ K=6\omega^2=150\). So the locus crosses at \(s=\pm j5\).</p>
+<ul><li><b>Rule 8:</b> \(a=s(s^2+6s+25)\), \(a'=3s^2+12s+25\), \(b=1,\ b'=0\). Then \(3s^2+12s+25=0\Rightarrow s=-2\pm j2.08\): not on the real axis, so <b>no</b> break-in or break-away point.</li></ul>
+<h3>Full sketch C: break-away and break-in, \(L(s)=\dfrac{s+3}{s(s+1)}\)</h3>
+<p>Rule 5: \(-1\le s\le0\) and \(s\le-3\). Rule 8: \(b=s+3,\ a=s^2+s\): \((s+3)(2s+1)-(s^2+s)=s^2+6s+3=0\Rightarrow s=-3\pm\sqrt6\). \(s=-0.551\): break-away (\(K=0.101\)). \(s=-5.449\): break-in (\(K=9.899\)). The complex branches lie on the circle \(|s+3|=\sqrt6\). Live as Example 5.</p>
+</section>
+
+<section id="matlab"><h2>8. Root locus with MATLAB</h2>
+<div class="eq">$$1+KL(s)=1+K\frac{(s+z_1)\cdots(s+z_m)}{(s+p_1)\cdots(s+p_n)}=1+K\frac{\text{num}}{\text{den}}=0$$</div>
+<p>The command <code>rlocus(tf(num, den))</code> plots the locus. Example: \(\dfrac{K(s+3)}{s(s+1)(s^2+4s+16)}\):</p>
+<div class="eq"><code>num = [1 3];<br>den = [1 5 20 16 0];<br>rlocus(tf(num, den))</code></div>
+<p>You can also use the <b>Control System Designer</b> GUI (formerly SISOTool): <code>sisotool(tf(num, den))</code>, a great help when designing a controller with the root locus method. Use MATLAB to check your hand sketch, not replace it. The live gallery below plays the same role in your browser.</p>
+<h3>Gallery: twelve root loci from the lecture</h3>
+<div class="ex"><div class="ctl"><label for="gs">Choose a system</label><select id="gs"></select></div><div class="eq" id="gl"></div><div id="gw"></div></div>
+</section>
+
+<section id="sheet"><h2>9. Formula sheet</h2>
+<div class="tw"><table><tr><th>Topic</th><th>Formula</th></tr>
+<tr><td>Closed loop</td><td>\(\dfrac{C}{R}=\dfrac{KG}{1+KGH}\); characteristic \(1+KL=0\); \(a(s)+Kb(s)=0\)</td></tr>
+<tr><td>Angle / magnitude</td><td>\(\angle KGH=\pm180^\circ(2k+1)\); \(|KGH|=1\), i.e. \(K=1/|L|\)</td></tr>
+<tr><td>Vectors</td><td>\(M=\dfrac{\prod\text{zero lengths}}{\prod\text{pole lengths}}\); \(\theta=\sum\angle(s+z_i)-\sum\angle(s+p_j)\)</td></tr>
+<tr><td>Real axis</td><td>Odd number of real poles and zeros to the right</td></tr>
+<tr><td>Asymptotes</td><td>\(n-m\) of them; \(\alpha=\dfrac{\sum\mathrm{Re}\,p-\sum\mathrm{Re}\,z}{n-m}\); \(\phi=\dfrac{180^\circ+360^\circ(l-1)}{n-m}\)</td></tr>
+<tr><td>Break points</td><td>\(b\,a'-a\,b'=0\), then \(K=-a/b\ge0\)</td></tr>
+<tr><td>Crossing</td><td>Routh row of zeros, then \(s=j\omega\)</td></tr>
+<tr><td>Second order</td><td>\(\zeta=\dfrac{-\sigma}{\sqrt{\sigma^2+\omega_d^2}}=\cos\phi\); \(\omega_n=\sqrt{\sigma^2+\omega_d^2}\); \(\omega_d=\omega_n\sqrt{1-\zeta^2}\)</td></tr>
+<tr><td>Time specs</td><td>\(M_p=100\,e^{-\zeta\pi/\sqrt{1-\zeta^2}}\%\); \(T_s\approx\dfrac{4}{\zeta\omega_n}=\dfrac{4}{|\sigma|}\); \(T_p=\dfrac{\pi}{\omega_d}\)</td></tr>
+<tr><td>Lead / lag</td><td>\(D=K\dfrac{s+z}{s+p}\): lead \(p\gt z\gt0\), lag \(z\gt p\gt0\)</td></tr>
+<tr><td>Lead design (this example)</td><td>\(G_c=25\dfrac{s+2}{s+5}\) for \(\zeta=0.5,\ \omega_n=5\) on \(\frac{1}{s(s+2)}\)</td></tr></table></div>
+</section>
+
+<section id="oops"><h2>10. Common mistakes</h2>
+<ul><li>Mixing up open-loop poles (starts) with closed-loop poles (the moving roots).</li><li>Counting branches by zeros. Branches = open-loop poles (or zeros if more).</li><li>Counting poles and zeros to the <u>left</u> in the real-axis rule. Use the right.</li><li>Measuring asymptote angles from the wrong axis. They are from the positive real axis.</li><li>Keeping a complex or off-locus root as a break point.</li><li>Assuming one pole moving left fixes everything. Check all poles and the real response.</li><li>Calling a \(j\omega\)-axis crossing asymptotically stable. It is marginal.</li><li>Comparing step responses without stating K.</li></ul>
+<details><summary>Quick exam checklist</summary><p>Every pole and zero included (with repeats)? Branches counted? Real axis tested to the right? \(n-m\) used for asymptotes? Centroid = poles minus zeros? Break points real, on the locus, \(K\ge0\)? Routh used for the stable range? LHP or RHP stated? Gain K and input stated for any time response?</p></details>
+<footer>Built from the MECE 352 Lecture 8 slides (Dr. Mohamed W. Mehrez, Qatar University). Plots are computed live from each transfer function; the stable range for Example 3 (K &lt; 128) is an extra Routh result added here.</footer>
+</section>
+</main>
+<script>
+const $=(s,e=document)=>e.querySelector(s);
+const tx=e=>{try{if(window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise(e?[e]:undefined)}catch(_){}};
+const cm=(a,b)=>[a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]];
+const cd=(a,b)=>{const d=b[0]*b[0]+b[1]*b[1];return[(a[0]*b[0]+a[1]*b[1])/d,(a[1]*b[0]-a[0]*b[1])/d]};
+function pv(p,x){let s=[0,0];for(const c of p){s=cm(s,x);s[0]+=c}return s}
+function roots(p){p=p.slice();while(p.length>1&&Math.abs(p[0])<1e-12)p.shift();const n=p.length-1;if(n<1)return[];const q=p.map(c=>c/p[0]),R=1+Math.max(...q.slice(1).map(Math.abs));let r=[],z=[R*.5,0];for(let i=0;i<n;i++){r.push(z);z=cm(z,[.4,.9])}
+for(let t=0;t<300;t++)for(let i=0;i<n;i++){let d=[1,0];for(let j=0;j<n;j++)if(j!=i)d=cm(d,[r[i][0]-r[j][0],r[i][1]-r[j][1]]);const e=cd(pv(q,r[i]),d);r[i]=[r[i][0]-e[0],r[i][1]-e[1]]}
+return r.map(c=>[c[0],Math.abs(c[1])<1e-5?0:c[1]])}
+function addp(a,b){const n=Math.max(a.length,b.length),A=Array(n-a.length).fill(0).concat(a),B=Array(n-b.length).fill(0).concat(b);return A.map((x,i)=>x+B[i])}
+function locus(a,b,Kmax){let pr=roots(a),br=pr.map(p=>[p]);for(let i=1;i<=500;i++){const K=Kmax*(i/500)**2,r=roots(addp(a,b.map(c=>c*K))),used=new Set();br.forEach(B=>{const l=B[B.length-1];let bi=-1,bd=1e9;r.forEach((c,j)=>{if(used.has(j))return;const d=Math.hypot(c[0]-l[0],c[1]-l[1]);if(d<bd){bd=d;bi=j}});used.add(bi);B.push(r[bi])})}return br}
+function step(a,b,K){const den=addp(a,b.map(c=>c*K));while(Math.abs(den[0])<1e-12)den.shift();const n=den.length-1,d0=den[0],D=den.map(c=>c/d0),N=Array(Math.max(0,n+1-b.length)).fill(0).concat(b.map(c=>c*K/d0)),dir=N[0],R=N.map((c,i)=>c-dir*D[i]);
+const rs=roots(den),tm=rs.map(p=>Math.abs(p[0])>1e-4?5/Math.abs(p[0]):10),T=Math.min(20,Math.max(1.5,...tm)),NN=1200,h=T/NN;let x=Array(n).fill(0);const f=x=>{const dx=x.slice(1).concat([0]);let s=1;for(let i=0;i<n;i++)s-=D[n-i]*x[i];dx[n-1]=s;return dx};const out=[];
+for(let k=0;k<=NN;k++){let y=dir;for(let j=0;j<n;j++)y+=R[n-j]*x[j];out.push([k*h,y]);const k1=f(x),k2=f(x.map((v,i)=>v+h/2*k1[i])),k3=f(x.map((v,i)=>v+h/2*k2[i])),k4=f(x.map((v,i)=>v+h*k3[i]));x=x.map((v,i)=>v+h/6*(k1[i]+2*k2[i]+2*k3[i]+k4[i]))}
+return{pts:out,poles:rs,T}}
+const nice=r=>{const e=10**Math.floor(Math.log10(r/6)),f=r/6/e;return(f<1.5?1:f<3.5?2:f<7.5?5:10)*e};
+let uid=0;
+function frame(W,H,xr,yr,xl,yl,inner){const l=40,r=10,t=10,b=32,pw=W-l-r,ph=H-t-b,id='c'+uid++;const X=x=>l+(x-xr[0])/(xr[1]-xr[0])*pw,Y=y=>t+(yr[1]-y)/(yr[1]-yr[0])*ph;let g='';const sx=nice(xr[1]-xr[0]),sy=nice(yr[1]-yr[0]);
+for(let x=Math.ceil(xr[0]/sx-1e-9)*sx;x<=xr[1]+1e-9;x+=sx)g+=`<line class="gr" x1="${X(x)}" x2="${X(x)}" y1="${t}" y2="${t+ph}"/><text class="tk" x="${X(x)}" y="${H-16}" text-anchor="middle">${+x.toFixed(2)}</text>`;
+for(let y=Math.ceil(yr[0]/sy-1e-9)*sy;y<=yr[1]+1e-9;y+=sy)g+=`<line class="gr" x1="${l}" x2="${l+pw}" y1="${Y(y)}" y2="${Y(y)}"/><text class="tk" x="${l-5}" y="${Y(y)+4}" text-anchor="end">${+y.toFixed(2)}</text>`;
+const ax=(yr[0]<0&&yr[1]>0?`<line class="ax" x1="${l}" x2="${l+pw}" y1="${Y(0)}" y2="${Y(0)}"/>`:'')+(xr[0]<0&&xr[1]>0?`<line class="ax" x1="${X(0)}" x2="${X(0)}" y1="${t}" y2="${t+ph}"/>`:'');
+return`<svg viewBox="0 0 ${W} ${H}" role="img"><clipPath id="${id}"><rect x="${l}" y="${t}" width="${pw}" height="${ph}"/></clipPath>${g}${ax}<g clip-path="url(#${id})">${inner(X,Y)}</g><text class="al" x="${l+pw/2}" y="${H-3}" text-anchor="middle">${xl}</text><text class="al" x="11" y="${t+ph/2}" transform="rotate(-90 11 ${t+ph/2})" text-anchor="middle">${yl}</text></svg>`}
+const xs=(X,Y,p,c)=>`<path d="M${X(p[0])-6} ${Y(p[1])-6}l12 12m0-12l-12 12" stroke="${c}" stroke-width="2.4" fill="none"/>`;
+const os=(X,Y,p,c)=>`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="6" fill="none" stroke="${c}" stroke-width="2.4"/>`;
+const dot=(X,Y,p,c,r=6)=>`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="${r}" fill="${c}" stroke="var(--bg)" stroke-width="2"/>`;
+const fc=p=>(+p[0].toFixed(2))+(Math.abs(p[1])>1e-6?(p[1]<0?' − ':' + ')+'j'+(+Math.abs(p[1]).toFixed(2)):'');
+function stats(poles){const ok=poles.every(p=>p[0]<-1e-6),ms=poles.every(p=>p[0]<=1e-6)&&!ok;const cx=poles.filter(p=>p[1]>1e-6&&p[0]<-1e-6).sort((a,b)=>b[0]-a[0])[0];let s=`<span class="st ${ok?'':'bad'}">${ok?'Stable':ms?'Marginal':'Unstable'}</span>`;
+if(cx){const w=Math.hypot(cx[0],cx[1]),z=-cx[0]/w;s+=`<span>ζ = ${z.toFixed(2)}</span><span>ω<sub>n</sub> = ${w.toFixed(2)} rad/s</span><span>M<sub>p</sub> ≈ ${(100*Math.exp(-z*Math.PI/Math.sqrt(1-z*z))).toFixed(1)}%</span><span>T<sub>s</sub> ≈ ${(4/-cx[0]).toFixed(2)} s</span>`}
+else if(ok)s+='<span>All poles real: no oscillation from the poles</span>';return s}
+function stepSVG(res){const ys=res.pts.map(p=>p[1]).filter(isFinite),ymax=Math.min(4,Math.max(1.2,...ys)*1.05),ymin=Math.max(-2,Math.min(0,...ys));
+return frame(520,300,[0,res.T],[ymin,ymax],'Time (s)','Output y(t)',(X,Y)=>`<line x1="${X(0)}" x2="${X(res.T)}" y1="${Y(1)}" y2="${Y(1)}" class="sp"/><polyline fill="none" stroke="var(--b1)" stroke-width="2.5" points="${res.pts.filter((_,i)=>i%3==0).map(p=>X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join(' ')}"/>`)}
+function widget(host,c){const br=locus(c.a,c.b,c.Kmax),zs=c.b.length>1?roots(c.b):[],ps=roots(c.a);
+host.innerHTML=`<div class="wg"><figure class="f1"></figure><figure class="f2"></figure></div><div class="ctl"><label>Gain K = <span class="kv"></span></label><input type="range" min="0" max="1000" aria-label="Gain K"></div><div class="ctl">${(c.marks||[]).map(k=>`<button class="chip" data-k="${k}">K = ${k}</button>`).join('')}</div><div class="ro"></div>`;
+const sl=$('input',host);sl.value=Math.round(c.K0/c.Kmax*1000);
+const upd=()=>{const K=c.Kmax*sl.value/1000,res=step(c.a,c.b,K);$('.kv',host).textContent=K<10?K.toFixed(2):K.toFixed(1);
+$('.f1',host).innerHTML=frame(520,340,c.xr,c.yr,'Real axis σ','Imaginary axis jω',(X,Y)=>br.map((B,i)=>`<polyline fill="none" stroke="var(--b${i%4})" stroke-width="2.4" points="${B.map(p=>X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join(' ')}"/>`).join('')+(c.target?`<path d="M${X(c.target[0])} ${Y(c.target[1])-9}l9 9l-9 9l-9 -9z" fill="var(--ac2)" stroke="var(--bg)" stroke-width="2"/>`:'')+zs.map(p=>os(X,Y,p,'var(--ink)')).join('')+ps.map(p=>xs(X,Y,p,'var(--ac2)')).join('')+res.poles.map(p=>dot(X,Y,p,'var(--bad)')).join(''))+'<figcaption>Root locus. Red dots are the closed-loop poles at this K.</figcaption>';
+$('.f2',host).innerHTML=stepSVG(res)+'<figcaption>Unit-step response at this K. Dashed line is 1.</figcaption>';
+$('.ro',host).innerHTML=stats(res.poles)+`<span>Poles: ${res.poles.map(fc).join(',  ')}</span>`};
+sl.oninput=upd;host.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{sl.value=Math.round(b.dataset.k/c.Kmax*1000);upd()});upd()}
+/* static real-axis diagrams */
+function ra(ps,zs,segs,x0,x1){const W=520,H=70,l=14,r=14,X=x=>l+(Math.min(Math.max(x,x0),x1)-x0)/(x1-x0)*(W-l-r),Y=()=>35;let s=`<svg viewBox="0 0 ${W} ${H}" role="img"><line class="ax" x1="${l}" x2="${W-r}" y1="35" y2="35"/><line class="ax" x1="${X(0)}" x2="${X(0)}" y1="8" y2="62"/>`;
+segs.forEach(([a,b])=>s+=`<line x1="${X(a)}" x2="${X(b)}" y1="35" y2="35" stroke="var(--b1)" stroke-width="5"/>`);
+zs.forEach(p=>s+=os(X,Y,[p,0],'var(--bad)')+`<text class="tk" x="${X(p)}" y="62" text-anchor="middle">${p}</text>`);ps.forEach(p=>s+=xs(X,Y,[p,0],'var(--bad)')+`<text class="tk" x="${X(p)}" y="62" text-anchor="middle">${p}</text>`);return s+'</svg>'}
+const card=(t,svg,cap)=>`<div><p>${t}</p>${svg}${cap?`<p>${cap}</p>`:''}</div>`;
+$('#r2').innerHTML=card('\\(\\dfrac{1}{}\\)'.replace('\\dfrac{1}{}','\\(s\\)'.slice(2,-2)).length&&'Pole 0, zero −3',ra([0],[-3],[[-3,0]],-5,1),'The root runs from the pole to the zero.')+card('Poles −1, −3; zero −2',ra([-1,-3],[-2],[[-2,-1],[-5,-3]],-5,1),'One branch ends at −2, the other runs to −∞.')+card('Poles 0, −2; zeros −1, −3',ra([0,-2],[-1,-3],[[-1,0],[-3,-2]],-5,1),'Each pole is paired with a zero.');
+$('#r5').innerHTML=card('\\(L=\\dfrac{1}{s(s+10)}\\)',ra([0,-10],[],[[-10,0]],-12,2))+card('\\(L=\\dfrac{1}{s(s+1)(s+2)}\\)',ra([0,-1,-2],[],[[-1,0],[-99,-2]],-5,1))+card('\\(L=\\dfrac{(s+3)(s+4)}{(s+1)(s+2)}\\)',ra([-1,-2],[-3,-4],[[-4,-3],[-2,-1]],-5,1))+card('\\(L=\\dfrac{(s-1)(s-3)}{(s+1)(s+2)}\\)',ra([-1,-2],[1,3],[[-2,-1],[1,3]],-4,4))+card('\\(L=\\dfrac{s+10}{s(s^2+8s+32)}\\)',ra([0],[-10],[[-10,0]],-12,2),'The complex pair’s angles cancel on the axis.')+card('\\(L=\\dfrac{(s+4)^2}{(s+1)^2}\\)',ra([-1],[-4],[],-6,1),'No real-axis portion (even counts everywhere).');
+$('#regions').innerHTML=[['Damping: \\(\\zeta\\ge\\cos\\phi\\)','<polygon points="20,10 120,90 20,170" fill="var(--soft)"/><line class="ax" x1="10" x2="150" y1="90" y2="90"/><line class="ax" x1="120" x2="120" y1="10" y2="170"/><line x1="120" y1="90" x2="55" y2="10" stroke="var(--b1)" stroke-width="2.5"/><line x1="120" y1="90" x2="55" y2="170" stroke="var(--b1)" stroke-width="2.5"/>'],
+['Exponential decay: \\(\\sigma\\le-\\sigma_{min}\\)','<rect x="10" y="10" width="70" height="160" fill="var(--soft)"/><line class="ax" x1="10" x2="150" y1="90" y2="90"/><line class="ax" x1="120" x2="120" y1="10" y2="170"/><line x1="80" y1="10" x2="80" y2="170" stroke="var(--b1)" stroke-width="2.5"/>'],
+['Damped frequency: \\(\\omega_d\\le\\omega_{d,max}\\)','<rect x="10" y="50" width="140" height="80" fill="var(--soft)"/><line class="ax" x1="10" x2="150" y1="90" y2="90"/><line class="ax" x1="80" x2="80" y1="10" y2="170"/><line x1="10" y1="50" x2="150" y2="50" stroke="var(--b1)" stroke-width="2.5"/><line x1="10" y1="130" x2="150" y2="130" stroke="var(--b1)" stroke-width="2.5"/>']].map(([t,s])=>`<div><p>${t}</p><svg viewBox="0 0 160 180" role="img" style="max-width:220px">${s}</svg></div>`).join('');
+const E=[
+{id:'ex2',h:'Example 2: unstable for every K > 0',L:String.raw`L(s)=\frac{1}{(s+1)(s-2)}`,a:[1,-1,-2],b:[1],Kmax:6,K0:4,marks:[0.5,2,5],xr:[-3,3],yr:[-3,3],t:String.raw`Characteristic equation \(s^2-s+(K-2)=0\), poles \(s=[1\pm\sqrt{9-4K}]/2\). The \(s\) coefficient is negative (the poles always sum to \(+1\)), so at least one closed-loop pole is in the RHP for every \(K\gt0\). The real-axis segment is \([-1,2]\) and the branches meet at \(s=0.5\). The response here (K = 4) grows instead of settling.`},
+{id:'ex3',h:'Example 3: three branches and one finite zero',L:String.raw`L(s)=\frac{s+10}{s(s^2+8s+32)}`,a:[1,8,32,0],b:[1,10],Kmax:150,K0:20,marks:[1,20,80,150],xr:[-12,3],yr:[-9,9],t:String.raw`Poles \(0,\,-4\pm j4\), zero \(-10\), so \(n=3,\ m=1\). Real-axis segment \([-10,0]\). Two asymptotes: \(\alpha=(0-4-4+10)/2=1\), angles \(90^\circ\) and \(270^\circ\). One branch ends at \(-10\), two run to infinity. Slide K up to see large-K behaviour.`},
+{id:'ex4',h:'Example 4: imaginary-axis crossing with Routh',L:String.raw`L(s)=\frac{1}{s(s^2+6s+25)}`,a:[1,6,25,0],b:[1],Kmax:250,K0:50,marks:[50,150,200],xr:[-8,4],yr:[-9,9],t:String.raw`\(s^3+6s^2+25s+K=0\). Routh gives stability for \(0\lt K\lt150\); at \(K=150\) the locus crosses at \(s=\pm j5\). Asymptotes: \(\alpha=-2\), \(\phi=60^\circ,180^\circ,300^\circ\). No break points (\(3s^2+12s+25=0\) gives \(-2\pm j2.08\), off the axis). Slide K past 150 and watch the poles enter the RHP.`},
+{id:'ex5',h:'Example 5: break-away and break-in',L:String.raw`L(s)=\frac{s+3}{s(s+1)}`,a:[1,1,0],b:[1,3],Kmax:30,K0:1,marks:[0.101,1,9.899],xr:[-9,2],yr:[-5,5],t:String.raw`\(b\,a'-a\,b'=0\) gives \(s^2+6s+3=0\), so \(s=-3\pm\sqrt6\). Break-away at \(-0.551\) (\(K\approx0.101\)) on \([-1,0]\), break-in at \(-5.449\) (\(K\approx9.899\)) on \((-\infty,-3]\). The complex part is the circle \(|s+3|=\sqrt6\).`},
+{id:'ex6',h:'Example 6: no real-axis locus (two poles, two zeros)',L:String.raw`L(s)=\frac{(s+4)^2}{(s+1)^2}`,a:[1,2,1],b:[1,8,16],Kmax:30,K0:2,marks:[0.5,2,10],xr:[-6,1],yr:[-4,4],t:String.raw`Every real point has an even number of poles and zeros to its right, so no part of the real axis is on the locus. The two branches leave \(-1\) as a pair and swing around to meet at the double zero \(-4\); \(n=m\), so there are no asymptotes.`}];
+widget($('#ex1 .wgt'),{a:[1,4,0],b:[1],Kmax:25,K0:8,marks:[1,4,8,20],xr:[-5,1],yr:[-5,5]});
+$('#exs').innerHTML=E.map(e=>`<div class="ex" id="${e.id}"><h3 style="margin-top:0">${e.h}</h3><div class="eq">$$${e.L}$$</div><p>${e.t}</p><div class="w"></div></div>`).join('');
+E.forEach(e=>widget($('#'+e.id+' .w'),e));
+const tg=[-2.5,4.33];
+$('#ds').innerHTML=`<div class="ex"><h3 style="margin-top:0">A: P control on \\(G=1/[s(s+2)]\\)</h3><p>The locus is a vertical line at \\(\\sigma=-1\\). The gold diamond target is nowhere near it.</p><div class="w"></div></div><div class="ex"><h3 style="margin-top:0">B: lead compensator, \\(L=K/[s(s+5)]\\)</h3><p>Set \\(K=25\\) and the poles land on the gold diamond target.</p><div class="w"></div></div>`;
+const ws=document.querySelectorAll('#ds .w');
+widget(ws[0],{a:[1,2,0],b:[1],Kmax:30,K0:5,marks:[1,5,25],xr:[-5,1],yr:[-6,6],target:tg});
+widget(ws[1],{a:[1,5,0],b:[1],Kmax:40,K0:25,marks:[6.25,12,25],xr:[-7,1],yr:[-7,7],target:tg});
+const D3=(id,t,c)=>{$(id).innerHTML=`<div class="ex"><div class="eq">$$${t}$$</div><div class="w"></div></div>`;widget($(id+' .w'),c)};
+D3('#pd',String.raw`L(s)=\frac{s+1}{s^2}\ \ (\text{PD, zero at }-1)`,{a:[1,0,0],b:[1,1],Kmax:20,K0:4,marks:[1,4,10],xr:[-6,1],yr:[-3,3]});
+D3('#lead',String.raw`D(s)G(s)=K\frac{s+6}{(s+12)(s+1)(s+4)}`,{a:[1,17,64,48],b:[1,6],Kmax:300,K0:60,marks:[20,60,150,300],xr:[-14,2],yr:[-10,10]});
+D3('#lag',String.raw`D(s)G(s)=K\frac{s+0.8}{(s+0.08)(s+1)(s+4)}`,{a:[1,5.08,4.4,0.32],b:[1,0.8],Kmax:60,K0:6,marks:[2,6,20,50],xr:[-6,1],yr:[-6,6]});
+/* gallery */
+const G=[
+[String.raw`\frac{1}{s(s+1)(s+2)}`,[1,3,2,0],[1],12,2,[-4,2],[-4,4]],
+[String.raw`\frac{1}{(s+0.6)(s^2+2s+5)}`,[1,2.6,6.2,3],[1],40,5,[-5,2],[-5,5]],
+[String.raw`\frac{1}{s(s+2)(s^2+2s+2)}`,[1,4,6,4,0],[1],40,3,[-5,3],[-5,5]],
+[String.raw`\frac{1}{(s^2+3s+2.89)(s^2+s+2.5)}`,[1,4,8.39,10.39,7.225],[1],100,10,[-4,2],[-4,4]],
+[String.raw`\frac{1}{s(s+2.4)(s^2+1.4s+1.13)}`,[1,3.8,4.49,2.712,0],[1],40,4,[-5,2],[-4,4]],
+[String.raw`\frac{1}{s(s+1)(s+2)(s^2+1.2s+2.92)}`,[1,4.2,8.52,11.16,5.84,0],[1],60,5,[-4,2],[-5,5]],
+[String.raw`\frac{s+1}{s^2+4.5s+23.55}`,[1,4.5,23.55],[1,1],200,10,[-8,1],[-6,6]],
+[String.raw`\frac{s+3}{(s+1)(s^2+4s+13)}`,[1,5,17,13],[1,3],100,5,[-5,1],[-6,6]],
+[String.raw`\frac{s+4}{s(s+2)(s^2+2s+10)}`,[1,4,14,20,0],[1,4],150,10,[-6,2],[-6,6]],
+[String.raw`\frac{s+2}{(s^2+8s+20)(s^2+2.6s+19.33)}`,[1,10.6,60.13,206.64,386.6],[1,2],300,10,[-9,1],[-6,6]],
+[String.raw`\frac{s^2+2.2s+9.62}{s(s+2)(s+4)}`,[1,6,8,0],[1,2.2,9.62],100,5,[-6,1],[-5,5]],
+[String.raw`\frac{(s+4)(s+6)}{s(s+2)}`,[1,2,0],[1,10,24],20,1,[-10,2],[-5,5]]];
+$('#gs').innerHTML=G.map((g,i)=>`<option value="${i}">${i+1}. ${g[0].replace(/\\frac\{([^}]*)\}\{(.*)\}/,'($1) / ($2)').replace(/\\/g,'')}</option>`).join('');
+const gl=()=>{const g=G[$('#gs').value];$('#gl').innerHTML=`$$L(s)=${g[0]}$$`;tx($('#gl'));widget($('#gw'),{a:g[1],b:g[2],Kmax:g[3],K0:g[4],xr:g[5],yr:g[6],marks:[]})};
+$('#gs').onchange=gl;gl();
+{const h=$('#pe');h.innerHTML=`<div class="wg"><figure class="f1"></figure><figure class="f2"></figure></div><div class="ctl"><label>Real part σ = <span id="sv"></span></label><input type="range" id="s1" min="-60" max="-1" value="-25" aria-label="Real part sigma"></div><div class="ctl"><label>Imag part ω<sub>d</sub> = <span id="wv"></span></label><input type="range" id="s2" min="0" max="100" value="43" aria-label="Damped frequency"></div><div class="ro"></div>`;
+const u=()=>{const s=$('#s1').value/10,w=$('#s2').value/10;$('#sv').textContent=s.toFixed(1);$('#wv').textContent=w.toFixed(1);const wn2=s*s+w*w,res=step([1,-2*s,0],[wn2],1),P=[[s,w],[s,-w]];
+$('.f1',h).innerHTML=frame(520,340,[-7,1],[-6,6],'Real axis σ','Imaginary axis jω',(X,Y)=>`<line class="sp" x1="${X(0)}" y1="${Y(0)}" x2="${X(s*8)}" y2="${Y(w*8)}"/><line class="sp" x1="${X(0)}" y1="${Y(0)}" x2="${X(s*8)}" y2="${Y(-w*8)}"/>`+P.map(p=>xs(X,Y,p,'var(--bad)')).join(''))+'<figcaption>Dashed rays are the constant-ζ lines through your poles.</figcaption>';
+$('.f2',h).innerHTML=stepSVG(res)+'<figcaption>Step response of the pole pair alone (no zeros).</figcaption>';
+$('.ro',h).innerHTML=w<.05?'<span class="st">Repeated real pole, critically damped (ζ = 1)</span>':stats(P)+`<span>T<sub>p</sub> ≈ ${(Math.PI/w).toFixed(2)} s</span>`};
+$('#s1').oninput=$('#s2').oninput=u;u()}
+const th=$('#th');th.onclick=()=>{const d=document.documentElement,dark=d.dataset.theme?d.dataset.theme=='dark':matchMedia('(prefers-color-scheme:dark)').matches;d.dataset.theme=dark?'light':'dark'};
+const L=[...document.querySelectorAll('nav a')],io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){L.forEach(a=>a.classList.toggle('on',a.getAttribute('href')=='#'+e.target.id))}}),{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('section').forEach(s=>io.observe(s));
+</script></body></html>
+</body></html>
